@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Le grand voyage CM2 : programme marocain</title>
+<meta name="claude:search" content="Jeu éducatif de mathématiques en français pour la 6e année primaire (CM2), qui suit le programme marocain : six villes pour six unités, de Tanger à Ouarzazate, et 32 leçons dans l’ordre de l’année, avec un grand défi par unité. Chaque leçon se termine par un gardien à battre et donne de une à trois étoiles, avec des coffres, des jokers, des badges et un défi du jour. L’élève gagne des Smiles pour la boutique de l’école ; l’espace enseignant règle la progression de la classe. Jeu de quiz à étapes façon aventure.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--blue:#2438c9;--deep:#17207a;--ink:#1b1c4a;--sun:#ffc928;--clay:#d9553a;--ok:#0b7a55;--soft:#e9ecff;--line:#cdd2f2;--teal:#13a3a8}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--blue);color:#fff;font:16px/1.55 "Readex Pro",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lalezar,"Readex Pro",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,6vw,50px)}h2{font-size:clamp(26px,4.4vw,36px)}h3{font-size:23px}p{margin:0;max-width:68ch}
+button,input,textarea,select{font:inherit;color:inherit}
+button{min-height:46px;padding:9px 18px;border:0;border-radius:12px;cursor:pointer;font-weight:600;background:var(--soft);color:var(--deep)}
+button:disabled{cursor:default;opacity:.55}
+.go{background:var(--sun);color:#2a2000}.line{background:transparent;color:inherit;border:2px solid currentColor}
+:focus-visible{outline:3px solid var(--clay);outline-offset:3px}
+input,textarea,select{width:100%;min-height:46px;padding:9px 12px;border:2px solid #8d95d6;border-radius:10px;background:#fff;color:var(--ink)}
+input[type=checkbox]{width:24px;min-height:24px;height:24px;flex:none;accent-color:var(--ok);margin:0}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}
+.wrap{max-width:1140px;margin:auto;padding:22px max(16px,3vw) 44px;display:grid;gap:20px}
+.card{background:#fff;color:var(--ink);border-radius:20px;padding:clamp(18px,3vw,30px);display:grid;gap:16px;align-content:start}
+.slim{max-width:800px;width:100%;margin:auto}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.top{justify-content:space-between}
+.small{font-size:14px}.fr{display:inline-grid;vertical-align:middle;text-align:center;line-height:1.1;margin:0 .15em;font-size:.88em}.fr i{font-style:normal;padding:0 .2em}.fr i+i{border-top:2px solid currentColor}
+.home{display:grid;gap:20px;grid-template-columns:minmax(0,5fr) minmax(0,7fr)}@media(max-width:820px){.home{grid-template-columns:minmax(0,1fr)}}
+.names{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.names button{text-align:start}
+.feat{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.feat div{display:flex;gap:10px;align-items:center;background:var(--deep);border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.3}.feat svg{width:34px;height:34px;flex:none}
+.map{position:relative;border-radius:20px;overflow:hidden;background:#f0a35e}.map>svg{display:block;width:100%}
+.stop{position:absolute;transform:translate(-50%,-68%);background:none;padding:0;width:128px;display:grid;justify-items:center;color:var(--ink);line-height:1.2}
+.stop svg{width:68px;height:78px}.stop b,.stop span{background:#fff;padding:4px 9px;border-radius:9px;font-size:14px}.stop span{font-size:13px;padding:0 8px 4px;border-radius:0 0 8px 8px;margin-top:-4px;display:flex;gap:1px;align-items:center}
+.stop span svg{width:16px;height:16px}.stop:disabled{opacity:1}.stop:disabled>svg{opacity:.62;filter:grayscale(.8)}.stop.now b,.stop.now span{background:var(--sun)}
+.map>.camel{position:absolute;width:62px;transform:translate(58px,-46%);pointer-events:none}.map>.camel.l{transform:translate(-122px,-46%)}
+.purse{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--deep);padding:5px 16px 5px 7px}.purse svg{width:34px}
+.goal{background:var(--deep);border-radius:16px;padding:14px 18px;display:grid;gap:8px}.bar{height:14px;border-radius:14px;background:#d4d8f3;overflow:hidden}.bar i{display:block;height:100%;background:var(--sun);border-radius:14px}
+.menu{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))}.menu button{display:flex;gap:10px;align-items:center;text-align:start;min-height:58px}.menu svg{width:32px;height:32px;flex:none}
+.daily{background:var(--teal);color:#fff}.daily[disabled]{background:var(--deep);opacity:1}
+.play{padding:0;gap:0;overflow:hidden}.play.gold{outline:6px solid var(--sun)}
+.scene{position:relative;height:130px;background:linear-gradient(#7fd0ee,#fbe0b0)}.scene>svg{position:absolute;bottom:0}.scene .hill{width:100%;height:64px}.scene .mark{width:84px;height:96px;right:8%;bottom:10px}.scene .cam{width:82px;bottom:9px;transition:left .6s}
+.scene .boss{width:92px;height:112px;right:7%;bottom:4px}.boss.hit{animation:hit .5s}@keyframes hit{25%{transform:translateX(8px) rotate(4deg)}50%{transform:translateX(-6px)}75%{transform:translateX(4px)}}
+.lamps{position:absolute;right:3%;top:8px;display:flex;gap:4px;background:#fff;border-radius:10px;padding:4px 8px}.lamps svg{width:20px;height:26px}
+.tile{position:absolute;width:40px;height:40px;min-height:40px;padding:4px;background:none;border-radius:50%;animation:glint 1.6s infinite}.tile svg{width:100%;height:100%}@keyframes glint{50%{transform:scale(1.18) rotate(20deg)}}
+.body{padding:clamp(18px,3vw,30px);display:grid;gap:16px}
+.hud{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.pill{display:inline-flex;align-items:center;gap:6px;border-radius:99px;padding:3px 12px;background:var(--soft);color:var(--deep);font-weight:600;font-size:14px}.pill svg{width:18px;height:22px}.pill.hot{background:#ffe3d6;color:#8a2a12}.pill.au{background:#fff1c4;color:#4a3700}
+.timer{height:10px;border-radius:9px;background:#d4d8f3;overflow:hidden}.timer i{display:block;height:100%;background:var(--teal);transition:width .25s linear}
+.dots{display:flex;gap:6px}.dots i{flex:1;height:10px;border-radius:9px;background:#d4d8f3}.dots .y{background:var(--ok)}.dots .b{background:var(--clay)}
+.opts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}.opts button{min-height:62px;text-align:start;border:2px solid transparent;font-size:18px}
+.opts .y{background:#d5f3e6;border-color:var(--ok);color:#074a34;opacity:1}.opts .t{opacity:.45}
+.jok{display:flex;flex-wrap:wrap;gap:8px}.jok button{min-height:40px;padding:6px 12px;font-size:14px;background:#fff;border:2px solid var(--line)}
+.fb{border-radius:14px;padding:16px;display:grid;gap:8px;background:#d5f3e6;color:#074a34}.fb.h{background:#fff1c4;color:#4a3700}
+.fin{display:grid;width:96px;gap:6px}.fin input{text-align:center;font-size:22px;font-weight:600}.fin hr{width:100%;border:0;border-top:4px solid var(--ink);margin:0}
+.num{width:150px;font-size:22px;font-weight:600;text-align:center}
+.vis svg{display:block;width:100%;max-width:560px;height:auto}
+.gain{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:14px;padding:14px 18px}.gain>svg{width:58px;flex:none;animation:pop .6s}@keyframes pop{0%{transform:scale(.2) rotate(-200deg)}70%{transform:scale(1.15)}}
+.stars{display:flex;gap:8px}.stars svg{width:64px;animation:pop .6s backwards}.stars svg:nth-child(2){animation-delay:.25s}.stars svg:nth-child(3){animation-delay:.5s}
+.chest{display:grid;justify-items:center;gap:8px;background:var(--deep);color:#fff;border-radius:18px;padding:18px;text-align:center}.chest>button{background:none;padding:0;width:160px}.chest svg{width:160px}.chest .shake{animation:hit .45s}
+.loot{display:grid;gap:8px;width:100%}.loot div{display:flex;gap:12px;align-items:center;background:#fff;color:var(--ink);border-radius:12px;padding:10px 14px;animation:pop .5s backwards}.loot svg{width:44px;height:44px;flex:none}
+.duel{display:grid;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);align-items:center}@media(max-width:600px){.duel{grid-template-columns:minmax(0,1fr)}}.duel>svg{width:100%;max-width:220px;justify-self:center}
+.modes{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr))}.modes button{display:grid;gap:6px;text-align:start;padding:16px 18px;min-height:110px;font-weight:400}.modes b{font:400 24px/1 Lalezar,sans-serif}
+.pocket{background:var(--clay);color:#fff;border-radius:18px;padding:20px;display:flex;align-items:center;gap:18px;border-bottom:10px solid #b03f28}.pocket svg{width:84px;flex:none}.pocket b{font:400 56px/1 Lalezar,sans-serif;display:block}
+.list{display:grid}.list>*{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;padding:12px 0;border-top:1px solid var(--line)}.list>*:first-child{border:0}.list .w{flex:1 1 200px}
+.gifts{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(220px,100%),1fr))}.gift{border-radius:16px;overflow:hidden;background:#fff;color:var(--ink);display:grid;grid-template-rows:auto 1fr}.gift>svg{width:100%;height:120px;background:var(--c)}.gift>div{padding:14px 16px 16px;display:grid;gap:9px;align-content:space-between}
+.badges{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(150px,100%),1fr))}.badges div{display:grid;justify-items:center;text-align:center;gap:4px;background:var(--soft);border-radius:14px;padding:12px 8px;font-size:13px;line-height:1.3}.badges svg{width:56px;height:62px}.badges .off svg{filter:grayscale(1);opacity:.4}.badges b{font-size:15px}
+.saddles{display:flex;flex-wrap:wrap;gap:8px}.saddles button{display:flex;gap:8px;align-items:center;font-size:14px}.saddles i{width:22px;height:22px;border-radius:6px;background:var(--c);border:3px solid var(--d)}.saddles [aria-pressed=true]{background:var(--sun)}
+.big{display:grid;justify-items:center;background:linear-gradient(#7fd0ee,#fbe0b0);border-radius:16px;padding:16px}.big svg{width:min(240px,70%)}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px}.tabs button{flex:none;background:var(--deep);color:#fff}.tabs [aria-current]{background:var(--sun);color:#2a2000}
+.pick{display:grid;gap:8px;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.pick label{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:12px;padding:10px 12px;min-height:46px;cursor:pointer}
+.why label:has(:checked){background:var(--sun)}.why input{position:absolute;opacity:0;width:1px;min-height:1px;height:1px}.why label:has(:focus-visible){outline:3px solid var(--clay)}
+.mini{display:flex;gap:2px}.mini svg{width:18px;height:18px}
+.two{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));align-items:end}
+details{border-top:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:600;min-height:30px}
+#toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);display:grid;gap:8px;z-index:9;pointer-events:none;width:min(420px,92vw)}#toast div{background:var(--deep);color:#fff;border:3px solid var(--sun);border-radius:14px;padding:10px 16px;font-weight:600;animation:pop .4s;box-shadow:0 6px 20px #0005}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:8}.conf i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 2.6s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.conf{display:none}}
+</style></head><body>
+<main class="wrap" id="app"><h1>Le grand voyage</h1></main>
+<div id="toast" aria-live="polite"></div>
+<script>
+{
+/* ---------- programme : mathématiques, 6e année primaire (CM2), programme marocain révisé ----------
+   Ordre des unités et des leçons : sommaire du manuel « Les Juniors, mathématiques 6e année primaire,
+   adapté au programme marocain » (Édition et Diffusion), concordant avec la répartition annuelle 6AP.
+   c = choix (bonne réponse en premier), n = nombre, f = fraction. v = dessin avec la question, w = avec l'indice. */
+const C=(q,a,h,e,x)=>({t:'c',q,a,h,e,...x}),N=(q,a,u,h,e,x)=>({t:'n',q,a,u,h,e,...x}),F=(q,a,h,e,x)=>({t:'f',q,a,h,e,...x});
+const B=(n,k,l)=>['bar',n,k,l],T=(...b)=>['two',...b];
+const TA=['tab','Activité choisie par les élèves de 6e',['Activité','Élèves'],[['Football','12'],['Lecture','8'],['Dessin','6'],['Musique','4']]];
+const TB=['tab','Élèves des deux classes de 6e',['Classe','Filles','Garçons'],[['6A','14','16'],['6B','15','13']]];
+const TT=['tab','Températures à Ifrane à midi (°C)',['Jour','Lun','Mar','Mer','Jeu','Ven'],[['°C','4','6','3','5','7']]];
+const CJ=['chart','Jus vendus à la kermesse',['Lundi','Mardi','Mercredi','Jeudi'],[20,35,15,30]];
+const CT=['chart','Comment les 100 élèves viennent à l’école',['À pied','Bus','Voiture','Vélo'],[40,25,20,15]];
+const PS=['pie','Sport préféré des 200 élèves (%)',['Football','Basket','Natation','Tennis'],[50,25,15,10]];
+const UNITS=[
+ {c:'Tanger',t:'Nombres, droites et mesures',g:'Ammi Driss, le gardien du port'},
+ {c:'Chefchaouen',t:'Multiples, division et périmètres',g:'Lalla Zhor, la gardienne de la ville bleue'},
+ {c:'Fès',t:'Volumes, fractions et données',g:'Si Hamid, le maître teinturier'},
+ {c:'Casablanca',t:'Proportionnalité, angles et constructions',g:'Maâlem Ali, l’architecte de la corniche'},
+ {c:'Marrakech',t:'Puissances, cercle, durées et solides',g:'Ba Salah, le conteur de la place'},
+ {c:'Ouarzazate',t:'Division, angles, pourcentages et données',g:'Lalla Itto, la gardienne de la kasbah'}];
+const LESSONS=[
+/* ===== Unité 1 : Tanger ===== */
+{u:0,t:'Les nombres entiers : millions et milliards',qs:[
+ C('Comment s’écrit en chiffres « trois millions deux cent mille » ?',['3 200 000','3 000 200','32 000 000','3 020 000'],'Un million s’écrit avec 6 zéros : 1 000 000.','Trois millions = 3 000 000 et deux cent mille = 200 000 : 3 200 000.'),
+ C('Dans 4 572 306 918, quel est le chiffre des unités de millions ?',['2','5','7','4'],'Sépare les chiffres par groupes de trois en partant de la droite.','4 | 572 | 306 | 918 : la classe des millions est 572, son chiffre des unités est 2.'),
+ N('Combien y a-t-il de millions dans un milliard ?',1000,'millions','Un milliard s’écrit 1 000 000 000.','1 000 000 000 = 1 000 × 1 000 000 : il y a 1 000 millions dans un milliard.'),
+ C('Quel nombre est le plus grand ?',['2 010 000 000','2 001 000 000','201 000 000','2 000 999 999'],'Compare d’abord le nombre de chiffres, puis les chiffres de gauche à droite.','Trois nombres ont dix chiffres. Le troisième chiffre de 2 010 000 000 est 1 : c’est le plus grand.'),
+ C('Comment se lit 5 008 040 000 ?',['Cinq milliards huit millions quarante mille','Cinq milliards quatre-vingts millions quatre mille','Cinq millions huit mille quarante','Cinq milliards huit cent quarante mille'],'Groupes de trois : 5 | 008 | 040 | 000.','5 milliards, 8 millions, 40 mille : cinq milliards huit millions quarante mille.'),
+ C('Arrondi au million près, 7 648 000 devient…',['8 000 000','7 000 000','7 600 000','7 650 000'],'Regarde le chiffre juste après celui des millions.','Le chiffre des centaines de mille est 6, donc on arrondit au million supérieur : 8 000 000.'),
+ N('Complète : 3 milliards = … millions',3000,'millions','Dans 1 milliard, il y a 1 000 millions.','3 × 1 000 = 3 000 millions.'),
+ C('Le Maroc compte environ 37 millions d’habitants. Comment l’écrire en chiffres ?',['37 000 000','3 700 000','370 000 000','37 000'],'1 million = 1 000 000.','37 millions = 37 × 1 000 000 = 37 000 000.')]},
+{u:0,t:'Parallélisme et orthogonalité',qs:[
+ C('Deux droites perpendiculaires se coupent en formant…',['Des angles droits','Des angles aigus seulement','Aucun angle','Des angles plats'],'Pense au coin d’une feuille.','Deux droites perpendiculaires se coupent en formant quatre angles droits de 90°.'),
+ C('Deux droites parallèles…',['Ne se coupent jamais','Se coupent en un point','Forment un angle droit','Se coupent deux fois'],'Pense aux deux rails d’une voie ferrée.','Des droites parallèles gardent toujours le même écart : elles ne se coupent jamais.'),
+ C('(d1) et (d2) sont toutes les deux perpendiculaires à (d). Alors (d1) et (d2) sont…',['Parallèles','Perpendiculaires','Sécantes','On ne peut pas savoir'],'Trace deux droites perpendiculaires à une même droite.','Deux droites perpendiculaires à une même droite sont parallèles entre elles.'),
+ C('(d1) est parallèle à (d) et (d2) est perpendiculaire à (d). Alors (d1) et (d2) sont…',['Perpendiculaires','Parallèles','Confondues','On ne peut pas savoir'],'Une droite perpendiculaire à l’une de deux parallèles…','… est perpendiculaire à l’autre. Donc (d2) est perpendiculaire à (d1).'),
+ C('Quel instrument permet de tracer une droite perpendiculaire à une autre ?',['L’équerre','Le compas seul','Le crayon seul','La gomme'],'Il a un angle droit.','L’équerre a un angle droit : elle sert à tracer des perpendiculaires.'),
+ C('Dans un rectangle, deux côtés qui se suivent sont…',['Perpendiculaires','Parallèles','Toujours de même longueur','Sans angle entre eux'],'Combien d’angles droits a un rectangle ?','Un rectangle a 4 angles droits : deux côtés consécutifs sont perpendiculaires.'),
+ C('Dans un rectangle, deux côtés opposés sont…',['Parallèles','Perpendiculaires','Sécants','Toujours de longueurs différentes'],'Ils sont face à face.','Les côtés opposés d’un rectangle sont parallèles et de même longueur.'),
+ N('Combien d’angles droits forment deux droites perpendiculaires ?',4,'angles droits','Compte les angles autour du point de rencontre.','Autour du point de rencontre, il y a 4 angles, et ils sont tous droits.')]},
+{u:0,t:'Mesures : stockage numérique, longueurs, masses et aires',qs:[
+ C('Quelle unité est la plus grande ?',['Le gigaoctet (Go)','Le mégaoctet (Mo)','Le kilooctet (Ko)','L’octet'],'L’ordre est : octet, kilooctet, mégaoctet, gigaoctet.','Du plus petit au plus grand : octet, Ko, Mo, Go, To.'),
+ N('On prend 1 Go = 1 024 Mo. Combien de Mo y a-t-il dans 2 Go ?',2048,'Mo','Multiplie par 1 024.','2 × 1 024 = 2 048 Mo.'),
+ N('Une clé USB de 16 Go contient déjà 9,5 Go de fichiers. Combien de Go restent libres ?',6.5,'Go','C’est une soustraction.','16 − 9,5 = 6,5 Go.'),
+ N('Convertis : 3,5 km = … m',3500,'m','1 km = 1 000 m.','3,5 × 1 000 = 3 500 m.'),
+ N('Convertis : 250 cm = … m',2.5,'m','1 m = 100 cm.','250 ÷ 100 = 2,5 m.'),
+ N('Convertis : 2,4 kg = … g',2400,'g','1 kg = 1 000 g.','2,4 × 1 000 = 2 400 g.'),
+ N('Convertis : 1,5 t = … kg',1500,'kg','1 tonne = 1 000 kg.','1,5 × 1 000 = 1 500 kg.'),
+ N('Convertis : 3 m² = … dm²',300,'dm²','Pour les aires, on multiplie par 100 d’une unité à la suivante.','1 m² = 100 dm², donc 3 m² = 300 dm².')]},
+{u:0,t:'Les nombres décimaux : addition, soustraction et multiplication',qs:[
+ N('Calcule : 12,7 + 8,45',21.15,'','Aligne les virgules : 12,70 + 8,45.','12,70 + 8,45 = 21,15.'),
+ N('Calcule : 25 − 7,36',17.64,'','Écris 25 sous la forme 25,00.','25,00 − 7,36 = 17,64.'),
+ N('Calcule : 3,6 × 4',14.4,'','Calcule 36 × 4, puis place la virgule.','36 × 4 = 144, donc 3,6 × 4 = 14,4.'),
+ N('Calcule : 2,5 × 1,2',3,'','Calcule 25 × 12, puis compte les chiffres après la virgule : 2 en tout.','25 × 12 = 300, donc 2,5 × 1,2 = 3,00 = 3.'),
+ N('Calcule : 4,75 × 100',475,'','Multiplier par 100 déplace la virgule de 2 rangs vers la droite.','4,75 × 100 = 475.'),
+ C('Quel nombre décimal est le plus grand ?',['3,5','3,45','3,405','3,045'],'Écris-les tous avec trois chiffres après la virgule.','3,500 > 3,450 > 3,405 > 3,045.'),
+ N('Un cahier coûte 7,50 DH. Combien coûtent 6 cahiers ?',45,'DH','C’est une multiplication.','7,5 × 6 = 45 DH.'),
+ N('Yasmine achète un livre à 38,90 DH et paie avec un billet de 50 DH. Combien lui rend-on ?',11.1,'DH','Calcule 50 − 38,90.','50,00 − 38,90 = 11,10 DH.')]},
+/* ===== Unité 2 : Chefchaouen ===== */
+{u:1,t:'Multiples et diviseurs : divisibilité, nombres pairs, impairs et premiers',qs:[
+ C('Quel nombre est divisible par 3 ?',['252','251','253','254'],'Un nombre est divisible par 3 si la somme de ses chiffres l’est.','2 + 5 + 2 = 9, et 9 est divisible par 3.'),
+ C('Quel nombre est divisible par 9 ?',['4 518','4 517','4 519','4 520'],'Un nombre est divisible par 9 si la somme de ses chiffres l’est.','4 + 5 + 1 + 8 = 18, et 18 est divisible par 9.'),
+ C('Quel nombre est divisible par 4 ?',['316','314','318','322'],'Regarde le nombre formé par les deux derniers chiffres.','16 est divisible par 4, donc 316 aussi.'),
+ C('Quel nombre est premier ?',['17','21','27','15'],'Un nombre premier n’a que deux diviseurs : 1 et lui-même.','17 n’a que 1 et 17 comme diviseurs. 21 = 3 × 7, 27 = 3 × 9, 15 = 3 × 5.'),
+ C('Quel nombre est à la fois multiple de 2 et de 5 ?',['340','345','342','355'],'Un multiple de 2 et de 5 est un multiple de 10.','340 se termine par 0 : il est divisible par 2 et par 5.'),
+ N('Combien le nombre 12 a-t-il de diviseurs ?',6,'diviseurs','Cherche tous les nombres qui divisent 12 sans reste.','1, 2, 3, 4, 6 et 12 : 12 a 6 diviseurs.'),
+ C('Quel nombre est impair ?',['2 347','2 346','2 348','2 340'],'Un nombre impair se termine par 1, 3, 5, 7 ou 9.','2 347 se termine par 7 : il est impair.'),
+ N('Quel est le plus petit multiple commun de 4 et de 6, autre que 0 ?',12,'','Écris les premiers multiples de 4, puis ceux de 6.','Multiples de 4 : 4, 8, 12… Multiples de 6 : 6, 12… Le premier en commun est 12.')]},
+{u:1,t:'La division (1) : dividende et diviseur entiers ou décimaux',qs:[
+ N('Calcule : 84 ÷ 4',21,'','84 = 80 + 4.','80 ÷ 4 = 20 et 4 ÷ 4 = 1, donc 84 ÷ 4 = 21.'),
+ N('Calcule : 9,6 ÷ 3',3.2,'','Calcule 96 ÷ 3, puis place la virgule.','96 ÷ 3 = 32, donc 9,6 ÷ 3 = 3,2.'),
+ N('Calcule : 45 ÷ 0,5',90,'','Diviser par 0,5, c’est multiplier par 2.','45 ÷ 0,5 = 450 ÷ 5 = 90.'),
+ N('Calcule : 7,2 ÷ 0,8',9,'','Multiplie le dividende et le diviseur par 10.','7,2 ÷ 0,8 = 72 ÷ 8 = 9.'),
+ N('Calcule : 36,5 ÷ 10',3.65,'','Diviser par 10 déplace la virgule d’un rang vers la gauche.','36,5 ÷ 10 = 3,65.'),
+ N('5 amis partagent 62,50 DH en parts égales. Combien reçoit chacun ?',12.5,'DH','Calcule 62,50 ÷ 5.','62,50 ÷ 5 = 12,50 DH.'),
+ N('Une corde de 4,8 m est coupée en morceaux de 0,6 m. Combien de morceaux obtient-on ?',8,'morceaux','Calcule 4,8 ÷ 0,6, soit 48 ÷ 6.','48 ÷ 6 = 8 morceaux.'),
+ C('Dans 156 ÷ 12 = 13, quel nombre est le diviseur ?',['12','156','13','1'],'Le diviseur est le nombre par lequel on divise.','156 est le dividende, 12 le diviseur et 13 le quotient.')]},
+{u:1,t:'Périmètres et aires des polygones usuels',qs:[
+ N('Quel est le périmètre d’un rectangle de 8 cm sur 5 cm ?',26,'cm','Périmètre = (longueur + largeur) × 2.','(8 + 5) × 2 = 26 cm.'),
+ N('Quelle est l’aire d’un rectangle de 8 cm sur 5 cm ?',40,'cm²','Aire = longueur × largeur.','8 × 5 = 40 cm².'),
+ N('Quelle est l’aire d’un carré de 7 cm de côté ?',49,'cm²','Aire = côté × côté.','7 × 7 = 49 cm².'),
+ N('Quelle est l’aire d’un triangle de base 10 cm et de hauteur 6 cm ?',30,'cm²','Aire = base × hauteur ÷ 2.','10 × 6 ÷ 2 = 30 cm².'),
+ N('Quelle est l’aire d’un parallélogramme de base 9 cm et de hauteur 4 cm ?',36,'cm²','Aire = base × hauteur.','9 × 4 = 36 cm².'),
+ N('Quelle est l’aire d’un losange dont les diagonales mesurent 8 cm et 6 cm ?',24,'cm²','Aire = grande diagonale × petite diagonale ÷ 2.','8 × 6 ÷ 2 = 24 cm².'),
+ N('Quelle est l’aire d’un trapèze de bases 10 cm et 6 cm, et de hauteur 5 cm ?',40,'cm²','Aire = (grande base + petite base) × hauteur ÷ 2.','(10 + 6) × 5 ÷ 2 = 40 cm².'),
+ N('Le périmètre d’un carré est de 36 cm. Combien mesure son côté ?',9,'cm','Un carré a 4 côtés égaux.','36 ÷ 4 = 9 cm.')]},
+{u:1,t:'Entiers et décimaux : les opérations',qs:[
+ N('Calcule : 2 345 + 6 789',9134,'','Pose l’addition en alignant les unités.','2 345 + 6 789 = 9 134.'),
+ N('Calcule : 10 000 − 3 457',6543,'','Tu peux compléter de 3 457 jusqu’à 10 000.','10 000 − 3 457 = 6 543.'),
+ N('Calcule : 125 × 24',3000,'','125 × 8 = 1 000.','125 × 24 = 125 × 8 × 3 = 1 000 × 3 = 3 000.'),
+ N('Calcule : 0,25 × 48',12,'','0,25, c’est un quart.','Un quart de 48, c’est 12.'),
+ N('Un car transporte 48 élèves. Combien d’élèves transportent 7 cars pleins ?',336,'élèves','C’est une multiplication.','48 × 7 = 336 élèves.'),
+ N('Karim a 200 DH. Il achète 3 livres à 45,50 DH chacun. Combien lui reste-t-il ?',63.5,'DH','Calcule d’abord le prix des 3 livres.','3 × 45,50 = 136,50 DH, puis 200 − 136,50 = 63,50 DH.'),
+ N('Calcule : 15 + 5 × 4',35,'','On fait la multiplication avant l’addition.','5 × 4 = 20, puis 15 + 20 = 35.'),
+ N('Un fermier récolte 1 250 kg d’olives et les range dans des caisses de 25 kg. Combien de caisses remplit-il ?',50,'caisses','C’est une division.','1 250 ÷ 25 = 50 caisses.')]},
+/* ===== Unité 3 : Fès ===== */
+{u:2,t:'Unités de volume et de capacité : le m³, ses multiples et sous-multiples',qs:[
+ N('Convertis : 1 m³ = … dm³',1000,'dm³','Pour les volumes, on multiplie par 1 000 d’une unité à la suivante.','1 m³ = 1 000 dm³.'),
+ N('Convertis : 2,5 m³ = … dm³',2500,'dm³','1 m³ = 1 000 dm³.','2,5 × 1 000 = 2 500 dm³.'),
+ N('Convertis : 4 000 cm³ = … dm³',4,'dm³','1 dm³ = 1 000 cm³.','4 000 ÷ 1 000 = 4 dm³.'),
+ C('1 dm³ correspond à…',['1 litre','1 centilitre','10 litres','1 millilitre'],'Un cube de 10 cm de côté contient une bouteille d’un litre.','1 dm³ = 1 L.'),
+ N('Convertis : 3 m³ = … L',3000,'L','1 m³ = 1 000 dm³ = 1 000 L.','3 m³ = 3 000 L.'),
+ N('Convertis : 1 cm³ = … mL',1,'mL','1 L = 1 000 mL et 1 dm³ = 1 000 cm³.','1 cm³ = 1 mL.'),
+ N('Une citerne contient 2 m³ d’eau. Combien de bouteilles de 1 L peut-on remplir ?',2000,'bouteilles','Convertis 2 m³ en litres.','2 m³ = 2 000 L, soit 2 000 bouteilles.'),
+ C('Quel volume est le plus grand ?',['1,2 m³','1 100 dm³','900 000 cm³','1 000 L'],'Convertis tout en dm³.','1,2 m³ = 1 200 dm³ ; 900 000 cm³ = 900 dm³ ; 1 000 L = 1 000 dm³.')]},
+{u:2,t:'Le cube et le pavé droit : le volume',qs:[
+ N('Quel est le volume d’un cube de 3 cm d’arête ?',27,'cm³','Volume = arête × arête × arête.','3 × 3 × 3 = 27 cm³.'),
+ N('Quel est le volume d’un pavé droit de 5 cm, 4 cm et 2 cm ?',40,'cm³','Volume = longueur × largeur × hauteur.','5 × 4 × 2 = 40 cm³.'),
+ N('Un aquarium mesure 50 cm × 30 cm × 40 cm. Quel est son volume en dm³ ?',60,'dm³','Convertis d’abord en dm : 5 dm, 3 dm et 4 dm.','5 × 3 × 4 = 60 dm³.'),
+ N('Combien de litres contient un cube de 10 cm d’arête ?',1,'L','10 cm = 1 dm.','1 dm × 1 dm × 1 dm = 1 dm³ = 1 L.'),
+ N('Un pavé droit a un volume de 60 cm³, une longueur de 5 cm et une largeur de 4 cm. Quelle est sa hauteur ?',3,'cm','Calcule d’abord l’aire de la base.','5 × 4 = 20 cm², puis 60 ÷ 20 = 3 cm.'),
+ N('Une boîte en forme de cube a 2 dm d’arête. Combien de litres contient-elle ?',8,'L','1 dm³ = 1 L.','2 × 2 × 2 = 8 dm³ = 8 L.'),
+ N('Combien de petits cubes de 1 cm d’arête faut-il pour remplir un cube de 4 cm d’arête ?',64,'petits cubes','Il y a 4 rangées de 4 petits cubes, sur 4 étages.','4 × 4 × 4 = 64 petits cubes.'),
+ C('Le volume d’un pavé droit se calcule avec…',['Longueur × largeur × hauteur','Longueur + largeur + hauteur','(Longueur + largeur) × 2','Longueur × largeur'],'On multiplie les trois dimensions.','Volume = longueur × largeur × hauteur.')]},
+{u:2,t:'Les fractions : addition, soustraction, multiplication et division',qs:[
+ F('Calcule : 2/7 + 3/7','5/7','Ce sont des septièmes : ajoute les nombres du haut.','2/7 + 3/7 = 5/7.',{w:T([2,7],[3,7])}),
+ F('Calcule : 1/2 + 1/4','3/4','Écris 1/2 en quarts.','1/2 = 2/4, donc 2/4 + 1/4 = 3/4.',{w:T([1,2],[1,4])}),
+ F('Calcule : 5/6 − 1/3','1/2','Écris 1/3 en sixièmes.','1/3 = 2/6, donc 5/6 − 2/6 = 3/6 = 1/2.',{w:T([5,6],[1,3])}),
+ F('Calcule : 2/3 × 3/5','2/5','On multiplie les nombres du haut entre eux, et ceux du bas entre eux.','(2 × 3)/(3 × 5) = 6/15 = 2/5.'),
+ F('Calcule : 3 × 2/7','6/7','C’est 2/7 + 2/7 + 2/7.','3 × 2/7 = 6/7.',{w:T([2,7],[2,7],[2,7])}),
+ F('Calcule : 3/4 ÷ 1/2','3/2','Diviser par une fraction, c’est multiplier par son inverse.','3/4 × 2/1 = 6/4 = 3/2.'),
+ N('Combien font 3/5 de 40 kg ?',24,'kg','Trouve d’abord 1/5 de 40 kg.','40 ÷ 5 = 8, puis 3 × 8 = 24 kg.',{w:B(3,5,8)}),
+ C('Quelle fraction est égale à 1/2 ?',['3/6','2/5','3/5','2/6'],'Le nombre du haut doit être la moitié du nombre du bas.','3 est la moitié de 6, donc 3/6 = 1/2.',{w:T([1,2],[3,6])})]},
+{u:2,t:'Organisation et traitement des données (1) : lire un tableau',qs:[
+ N('D’après le tableau, combien d’élèves font du football ?',12,'élèves','Lis la ligne « Football ».','La ligne Football indique 12 élèves.',{v:TA}),
+ N('D’après le tableau, combien d’élèves y a-t-il en tout ?',30,'élèves','Additionne toute la colonne « Élèves ».','12 + 8 + 6 + 4 = 30 élèves.',{v:TA}),
+ C('D’après le tableau, quelle activité est la moins choisie ?',['Musique','Dessin','Lecture','Football'],'Cherche le plus petit nombre.','La musique n’est choisie que par 4 élèves.',{v:TA}),
+ N('D’après le tableau, combien d’élèves de plus font du football que du dessin ?',6,'élèves','Calcule l’écart entre les deux lignes.','12 − 6 = 6 élèves de plus.',{v:TA}),
+ N('D’après le tableau, combien y a-t-il de filles en 6B ?',15,'filles','Croise la ligne 6B et la colonne Filles.','À la ligne 6B, colonne Filles, on lit 15.',{v:TB}),
+ N('D’après le tableau, combien d’élèves y a-t-il en 6A ?',30,'élèves','Additionne les filles et les garçons de 6A.','14 + 16 = 30 élèves.',{v:TB}),
+ C('D’après le tableau, quelle classe compte le plus d’élèves ?',['6A','6B','Elles ont le même nombre'],'Calcule le total de chaque classe.','6A : 14 + 16 = 30 ; 6B : 15 + 13 = 28. La 6A en a plus.',{v:TB}),
+ N('D’après le tableau, combien de garçons y a-t-il dans les deux classes ?',29,'garçons','Additionne la colonne Garçons.','16 + 13 = 29 garçons.',{v:TB})]},
+/* ===== Unité 4 : Casablanca ===== */
+{u:3,t:'La proportionnalité (1) : le capital et le taux d’intérêt',qs:[
+ N('Un capital de 1 000 DH est placé à 5 % par an. Combien rapporte-t-il en un an ?',50,'DH','Intérêt = capital × taux ÷ 100.','1 000 × 5 ÷ 100 = 50 DH.'),
+ N('Un capital de 4 000 DH est placé à 3 % par an. Quel est l’intérêt annuel ?',120,'DH','Intérêt = capital × taux ÷ 100.','4 000 × 3 ÷ 100 = 120 DH.'),
+ N('Un capital de 2 500 DH est placé à 4 % par an. Quel est l’intérêt au bout de 2 ans ?',200,'DH','Calcule d’abord l’intérêt d’une année.','2 500 × 4 ÷ 100 = 100 DH par an, donc 200 DH en 2 ans.'),
+ N('Un capital de 10 000 DH rapporte 600 DH en un an. Quel est le taux d’intérêt, en % ?',6,'%','Combien rapporte chaque tranche de 100 DH ?','10 000 DH, c’est 100 fois 100 DH. 600 ÷ 100 = 6 DH pour 100 DH : 6 %.'),
+ N('Un capital placé à 5 % par an rapporte 150 DH en un an. Quel est ce capital ?',3000,'DH','5 DH pour 100 DH placés.','150 ÷ 5 = 30 tranches de 100 DH, soit 3 000 DH.'),
+ N('On place 8 000 DH à 2,5 % par an. Quel est l’intérêt annuel ?',200,'DH','Intérêt = capital × taux ÷ 100.','8 000 × 2,5 ÷ 100 = 200 DH.'),
+ N('On place 6 000 DH à 4 % par an. Quelle somme a-t-on au bout d’un an, intérêt compris ?',6240,'DH','Calcule l’intérêt, puis ajoute-le au capital.','6 000 × 4 ÷ 100 = 240 DH, donc 6 000 + 240 = 6 240 DH.'),
+ N('3 cahiers coûtent 18 DH. Combien coûtent 5 cahiers ?',30,'DH','Cherche d’abord le prix d’un cahier.','18 ÷ 3 = 6 DH, puis 5 × 6 = 30 DH.')]},
+{u:3,t:'Les angles : la bissectrice d’un angle',qs:[
+ C('Un angle de 90° est un angle…',['Droit','Aigu','Obtus','Plat'],'C’est l’angle du coin d’une feuille.','Un angle de 90° est un angle droit.'),
+ C('Un angle de 130° est un angle…',['Obtus','Aigu','Droit','Plat'],'Il est plus grand qu’un angle droit et plus petit qu’un angle plat.','Entre 90° et 180°, l’angle est obtus.'),
+ N('Un angle plat mesure combien de degrés ?',180,'°','Ses deux côtés forment une ligne droite.','Un angle plat mesure 180°.'),
+ N('La bissectrice d’un angle de 80° le partage en deux angles. Combien mesure chacun ?',40,'°','La bissectrice partage l’angle en deux angles égaux.','80 ÷ 2 = 40°.'),
+ C('La bissectrice d’un angle est la demi-droite qui…',['Partage l’angle en deux angles égaux','Est perpendiculaire à un côté','Est parallèle à un côté','Double l’angle'],'« Bi » veut dire deux.','La bissectrice coupe l’angle en deux angles de même mesure.'),
+ N('La bissectrice partage un angle en deux angles de 35°. Combien mesure l’angle ?',70,'°','Les deux moitiés sont égales.','35 × 2 = 70°.'),
+ C('Quel instrument sert à mesurer un angle ?',['Le rapporteur','La règle graduée','L’équerre','Le compas'],'Il est gradué en degrés.','Le rapporteur mesure les angles en degrés.'),
+ N('Quel angle faut-il ajouter à un angle de 65° pour obtenir un angle droit ?',25,'°','Un angle droit mesure 90°.','90 − 65 = 25°.')]},
+{u:3,t:'Constructions géométriques (1)',qs:[
+ C('Pour tracer un cercle, on utilise…',['Un compas','Une équerre','Un rapporteur','Une règle seule'],'Sa pointe se pique au centre.','Le compas trace un cercle autour d’un centre.'),
+ C('La médiatrice d’un segment est la droite qui…',['Le coupe en son milieu en formant un angle droit','Le coupe en son milieu sans angle droit','Lui est parallèle','Passe par une de ses extrémités'],'« Média » fait penser au milieu.','La médiatrice passe par le milieu du segment et lui est perpendiculaire.'),
+ C('Un point de la médiatrice d’un segment [AB] est…',['À la même distance de A et de B','Plus près de A que de B','Toujours sur le segment [AB]','À 1 cm de A'],'Pense à la définition de la médiatrice.','Tout point de la médiatrice de [AB] est à égale distance de A et de B.'),
+ C('Peut-on construire un triangle dont les côtés mesurent 3 cm, 4 cm et 8 cm ?',['Non, car 3 + 4 est plus petit que 8','Oui, toujours','Oui, c’est un triangle rectangle','Non, car 8 est pair'],'Compare le plus grand côté à la somme des deux autres.','Le plus grand côté doit être plus petit que la somme des deux autres. Or 3 + 4 = 7, et 7 < 8.'),
+ C('Pour construire un triangle dont on connaît les trois côtés, on utilise…',['Une règle et un compas','Une équerre seulement','Un rapporteur seulement','Une calculatrice'],'On reporte deux longueurs à partir des extrémités du premier côté.','On trace un côté à la règle, puis les deux autres longueurs au compas.'),
+ C('Quel triangle a deux côtés de même longueur ?',['Le triangle isocèle','Le triangle quelconque','Le triangle scalène','Aucun triangle'],'Son nom veut dire « jambes égales ».','Le triangle isocèle a deux côtés de même longueur.'),
+ C('Un triangle dont les trois côtés ont la même longueur est…',['Équilatéral','Isocèle rectangle','Scalène','Obtus'],'Tous ses côtés sont égaux.','C’est un triangle équilatéral.'),
+ C('Pour tracer une hauteur d’un triangle, on utilise…',['L’équerre','Le compas seul','Le rapporteur seul','Aucun instrument'],'La hauteur est perpendiculaire au côté opposé.','La hauteur part d’un sommet et tombe à angle droit sur le côté opposé : on la trace à l’équerre.')]},
+{u:3,t:'La proportionnalité (2) : la masse volumique et l’échelle',qs:[
+ N('Sur un plan à l’échelle 1/100, un mur mesure 5 cm. Quelle est sa longueur réelle, en m ?',5,'m','1 cm sur le plan représente 100 cm en réalité.','5 × 100 = 500 cm = 5 m.'),
+ N('Sur une carte à l’échelle 1/100000, deux villages sont à 4 cm. Quelle est la distance réelle, en km ?',4,'km','1 cm sur la carte représente 100 000 cm, soit 1 km.','4 × 100 000 cm = 400 000 cm = 4 km.'),
+ N('Une chambre de 4 m de long est dessinée à l’échelle 1/50. Combien mesure-t-elle sur le plan, en cm ?',8,'cm','4 m = 400 cm. Divise par 50.','400 ÷ 50 = 8 cm.'),
+ N('La masse volumique de l’huile est de 0,9 kg par litre. Quelle est la masse de 10 L d’huile ?',9,'kg','Masse = volume × masse volumique.','10 × 0,9 = 9 kg.'),
+ N('La masse volumique de l’eau est de 1 kg par dm³. Quelle est la masse de 25 dm³ d’eau ?',25,'kg','Masse = volume × masse volumique.','25 × 1 = 25 kg.'),
+ N('Un bloc de fer de 2 dm³ pèse 15,6 kg. Quelle est sa masse volumique, en kg par dm³ ?',7.8,'kg par dm³','Masse volumique = masse ÷ volume.','15,6 ÷ 2 = 7,8 kg par dm³.'),
+ N('Sur une carte à l’échelle 1/1000000, la route de Fès à Meknès mesure 6 cm. Quelle est la distance réelle, en km ?',60,'km','1 cm sur la carte représente 1 000 000 cm, soit 10 km.','6 × 10 km = 60 km.'),
+ C('Une échelle de 1/200 signifie que…',['1 cm sur le plan représente 200 cm en réalité','1 cm sur le plan représente 200 m en réalité','200 cm sur le plan représentent 1 cm en réalité','Le plan est 200 fois plus grand que la réalité'],'Le nombre du bas dit combien de fois la réalité est plus grande.','1/200 : 1 cm sur le plan pour 200 cm, soit 2 m, en réalité.')]},
+/* ===== Unité 5 : Marrakech ===== */
+{u:4,t:'Les puissances : carré et cube d’un nombre',qs:[
+ N('Calcule : 7²',49,'','7² = 7 × 7.','7 × 7 = 49.'),
+ N('Calcule : 4³',64,'','4³ = 4 × 4 × 4.','4 × 4 × 4 = 64.'),
+ N('Calcule : 10³',1000,'','10³ = 10 × 10 × 10.','10 × 10 × 10 = 1 000.'),
+ N('Calcule : 3² + 2³',17,'','Calcule chaque puissance d’abord.','3² = 9 et 2³ = 8, donc 9 + 8 = 17.'),
+ C('Que veut dire 5³ ?',['5 × 5 × 5','5 × 3','5 + 5 + 5','3 × 3 × 3 × 3 × 3'],'Le petit 3 dit combien de fois on écrit 5.','5³ = 5 × 5 × 5 = 125.'),
+ N('Quel nombre a pour carré 81 ?',9,'','Cherche un nombre qui, multiplié par lui-même, donne 81.','9 × 9 = 81.'),
+ N('Calcule : 1,5²',2.25,'','1,5² = 1,5 × 1,5.','15 × 15 = 225, donc 1,5 × 1,5 = 2,25.'),
+ N('Un carré a une aire de 64 cm². Combien mesure son côté ?',8,'cm','Cherche le nombre dont le carré est 64.','8² = 64, donc le côté mesure 8 cm.')]},
+{u:4,t:'La symétrie axiale',qs:[
+ N('Combien d’axes de symétrie a un carré ?',4,'axes','Pense aux médianes et aux diagonales.','Un carré a 4 axes : 2 médianes et 2 diagonales.'),
+ N('Combien d’axes de symétrie a un rectangle qui n’est pas un carré ?',2,'axes','Les diagonales ne sont pas des axes du rectangle.','Un rectangle a 2 axes : les droites qui passent par les milieux des côtés opposés.'),
+ N('Combien d’axes de symétrie a un triangle équilatéral ?',3,'axes','Chaque axe passe par un sommet.','Un triangle équilatéral a 3 axes de symétrie.'),
+ C('Quelle lettre a un axe de symétrie vertical ?',['A','F','G','R'],'Plie la lettre en deux de haut en bas.','La lettre A a deux moitiés gauche et droite identiques.'),
+ C('Le symétrique d’un segment par rapport à une droite est…',['Un segment de même longueur','Un segment deux fois plus long','Un point','Un segment plus court'],'La symétrie ne change pas les longueurs.','La symétrie axiale conserve les longueurs.'),
+ C('Combien un cercle a-t-il d’axes de symétrie ?',['Une infinité','Un seul','Deux','Aucun'],'Tout diamètre est-il un axe ?','Chaque droite qui passe par le centre est un axe : il y en a une infinité.'),
+ C('Un point A est sur l’axe de symétrie. Son symétrique est…',['Le point A lui-même','Un point à 1 cm de A','Le centre de la figure','Introuvable'],'Quand on plie sur l’axe, ce point bouge-t-il ?','Un point de l’axe est son propre symétrique.'),
+ C('Quelle figure n’a aucun axe de symétrie ?',['Un parallélogramme quelconque','Un losange','Un rectangle','Un triangle isocèle'],'Essaie de plier chaque figure.','Un parallélogramme qui n’est ni losange ni rectangle n’a aucun axe de symétrie.')]},
+{u:4,t:'Constructions géométriques (2) : les quadrilatères',qs:[
+ C('Les diagonales d’un rectangle…',['Ont la même longueur','Sont toujours perpendiculaires','Ne se coupent pas','Sont parallèles'],'Trace un rectangle et mesure ses diagonales.','Les diagonales d’un rectangle ont la même longueur et se coupent en leur milieu.'),
+ C('Les diagonales d’un losange…',['Sont perpendiculaires','Sont parallèles','Ne se coupent jamais','Ont toujours la même longueur'],'Elles se croisent en formant une croix.','Les diagonales d’un losange sont perpendiculaires et se coupent en leur milieu.'),
+ C('Les diagonales d’un parallélogramme…',['Se coupent en leur milieu','Sont toujours perpendiculaires','Ont toujours la même longueur','Sont parallèles'],'C’est la propriété commune à tous les parallélogrammes.','Les diagonales d’un parallélogramme se coupent en leur milieu.'),
+ C('Quel quadrilatère a 4 côtés égaux et 4 angles droits ?',['Le carré','Le losange quelconque','Le rectangle quelconque','Le trapèze'],'Il est à la fois losange et rectangle.','Le carré a 4 côtés égaux et 4 angles droits.'),
+ C('Un quadrilatère qui n’a que deux côtés parallèles est…',['Un trapèze','Un carré','Un rectangle','Un losange'],'Les autres ont deux paires de côtés parallèles.','Le trapèze a une seule paire de côtés parallèles.'),
+ C('Pour construire un parallélogramme, on trace des côtés opposés…',['Parallèles et de même longueur','Perpendiculaires','De longueurs différentes','Qui se coupent'],'« Parallélo » comme parallèle.','Les côtés opposés d’un parallélogramme sont parallèles et de même longueur.'),
+ N('Dans un parallélogramme, un angle mesure 70°. Combien mesure l’angle opposé ?',70,'°','Les angles opposés d’un parallélogramme sont égaux.','L’angle opposé mesure aussi 70°.'),
+ N('Dans le rectangle ABCD, la diagonale [AC] mesure 10 cm. Combien mesure la diagonale [BD] ?',10,'cm','Les diagonales d’un rectangle ont la même longueur.','[BD] mesure aussi 10 cm.')]},
+{u:4,t:'Le périmètre du cercle et l’aire du disque',qs:[
+ N('Avec π = 3,14, quel est le périmètre d’un cercle de 10 cm de diamètre ?',31.4,'cm','Périmètre = diamètre × π.','10 × 3,14 = 31,4 cm.'),
+ N('Avec π = 3,14, quel est le périmètre d’un cercle de 3 cm de rayon ?',18.84,'cm','Le diamètre vaut 2 fois le rayon.','Diamètre = 6 cm, donc 6 × 3,14 = 18,84 cm.'),
+ N('Avec π = 3,14, quelle est l’aire d’un disque de 10 cm de rayon ?',314,'cm²','Aire = rayon × rayon × π.','10 × 10 × 3,14 = 314 cm².'),
+ N('Avec π = 3,14, quelle est l’aire d’un disque de 2 cm de rayon ?',12.56,'cm²','Aire = rayon × rayon × π.','2 × 2 × 3,14 = 12,56 cm².'),
+ N('Le rayon d’un cercle mesure 7 cm. Combien mesure son diamètre ?',14,'cm','Le diamètre vaut 2 rayons.','7 × 2 = 14 cm.'),
+ C('Le périmètre d’un cercle se calcule avec…',['Diamètre × π','Rayon × rayon × π','Rayon × π','Diamètre × diamètre'],'Il faut le tour complet.','Périmètre = diamètre × π, ou rayon × 2 × π.'),
+ C('L’aire d’un disque se calcule avec…',['Rayon × rayon × π','Diamètre × π','Rayon × 2','Diamètre × diamètre × π'],'On utilise deux fois le rayon dans une multiplication.','Aire = rayon × rayon × π.'),
+ N('Une roue a un diamètre de 50 cm. Avec π = 3,14, quelle distance parcourt-elle en un tour ?',157,'cm','En un tour, elle parcourt son périmètre.','50 × 3,14 = 157 cm.')]},
+{u:4,t:'Les nombres sexagésimaux : addition et soustraction',qs:[
+ N('Combien de minutes y a-t-il dans 2 h ?',120,'min','1 h = 60 min.','2 × 60 = 120 min.'),
+ N('Combien de secondes y a-t-il dans 3 min ?',180,'s','1 min = 60 s.','3 × 60 = 180 s.'),
+ C('Calcule : 2 h 45 min + 1 h 30 min',['4 h 15 min','3 h 75 min','3 h 15 min','4 h 75 min'],'Ajoute les heures et les minutes, puis transforme 60 min en 1 h.','3 h 75 min = 3 h + 1 h 15 min = 4 h 15 min.'),
+ C('Calcule : 5 h 20 min − 2 h 50 min',['2 h 30 min','3 h 30 min','2 h 70 min','3 h 10 min'],'Transforme 1 h en 60 min : 5 h 20 min = 4 h 80 min.','4 h 80 min − 2 h 50 min = 2 h 30 min.'),
+ C('Un film commence à 18 h 45 et dure 1 h 50 min. À quelle heure finit-il ?',['20 h 35','19 h 95','20 h 05','19 h 35'],'Ajoute 1 h, puis 50 min.','18 h 45 + 1 h = 19 h 45, puis + 50 min = 20 h 35.'),
+ N('Convertis : 1 h 15 min = … min',75,'min','1 h = 60 min.','60 + 15 = 75 min.'),
+ C('Calcule : 3 min 40 s + 2 min 35 s',['6 min 15 s','5 min 75 s','5 min 15 s','6 min 75 s'],'Ajoute, puis transforme 60 s en 1 min.','5 min 75 s = 5 min + 1 min 15 s = 6 min 15 s.'),
+ C('Le train part à 9 h 35 et arrive à 13 h 10. Combien de temps dure le voyage ?',['3 h 35 min','4 h 35 min','3 h 25 min','4 h 25 min'],'Va de 9 h 35 à 10 h, puis à 13 h, puis à 13 h 10.','25 min + 3 h + 10 min = 3 h 35 min.')]},
+{u:4,t:'Le prisme droit et le cylindre droit (1) : aire latérale et aire totale',qs:[
+ N('Un cube a 4 cm d’arête. Quelle est son aire totale ?',96,'cm²','Un cube a 6 faces carrées.','Une face : 4 × 4 = 16 cm², donc 6 × 16 = 96 cm².'),
+ N('La base d’un pavé droit est un rectangle de 5 cm sur 3 cm, et sa hauteur est de 2 cm. Quelle est son aire latérale ?',32,'cm²','Aire latérale = périmètre de la base × hauteur.','Périmètre de la base : (5 + 3) × 2 = 16 cm, donc 16 × 2 = 32 cm².'),
+ N('Le périmètre de la base d’un prisme droit est de 20 cm et sa hauteur de 6 cm. Quelle est son aire latérale ?',120,'cm²','Aire latérale = périmètre de la base × hauteur.','20 × 6 = 120 cm².'),
+ N('Avec π = 3,14, quelle est l’aire latérale d’un cylindre de 10 cm de diamètre et de 5 cm de hauteur ?',157,'cm²','Aire latérale = périmètre de la base × hauteur.','10 × 3,14 = 31,4 cm, puis 31,4 × 5 = 157 cm².'),
+ C('L’aire latérale d’un prisme droit est égale à…',['Périmètre de la base × hauteur','Aire de la base × hauteur','Périmètre de la base + hauteur','Aire de la base × 2'],'Déplie les faces autour : elles forment un rectangle.','Ce rectangle a pour longueur le périmètre de la base et pour largeur la hauteur.'),
+ C('L’aire totale d’un cylindre est égale à…',['Aire latérale + aire des 2 disques','Aire latérale seulement','Aire d’un disque × hauteur','Périmètre de la base × 2'],'N’oublie pas le fond et le couvercle.','Aire totale = aire latérale + 2 × aire d’un disque.'),
+ N('Une face d’un cube a une aire de 9 cm². Quelle est l’aire totale du cube ?',54,'cm²','Un cube a 6 faces identiques.','6 × 9 = 54 cm².'),
+ N('Un pavé droit a une base de 4 cm sur 3 cm et une hauteur de 10 cm. Quelle est son aire totale ?',164,'cm²','Aire totale = aire latérale + 2 × aire de la base.','Aire latérale : 14 × 10 = 140 cm². Bases : 2 × 12 = 24 cm². Total : 164 cm².')]},
+{u:4,t:'Le prisme droit et le cylindre droit (2) : le volume',qs:[
+ N('Un prisme droit a une base de 12 cm² et une hauteur de 5 cm. Quel est son volume ?',60,'cm³','Volume = aire de la base × hauteur.','12 × 5 = 60 cm³.'),
+ N('Avec π = 3,14, quel est le volume d’un cylindre de 10 cm de rayon et de 2 cm de hauteur ?',628,'cm³','Calcule d’abord l’aire du disque de base.','10 × 10 × 3,14 = 314 cm², puis 314 × 2 = 628 cm³.'),
+ C('Le volume d’un prisme droit est égal à…',['Aire de la base × hauteur','Périmètre de la base × hauteur','Aire de la base + hauteur','Aire de la base ÷ hauteur'],'On empile la base sur toute la hauteur.','Volume = aire de la base × hauteur.'),
+ N('La base d’un prisme droit est un triangle de base 4 cm et de hauteur 3 cm. Le prisme a une hauteur de 10 cm. Quel est son volume ?',60,'cm³','Calcule d’abord l’aire du triangle.','4 × 3 ÷ 2 = 6 cm², puis 6 × 10 = 60 cm³.'),
+ N('Avec π = 3,14, quel est le volume d’un cylindre de 1 dm de rayon et de 3 dm de hauteur ?',9.42,'dm³','Aire de la base = 1 × 1 × 3,14.','3,14 × 3 = 9,42 dm³.'),
+ N('Un prisme droit a un volume de 80 cm³ et une base de 16 cm². Quelle est sa hauteur ?',5,'cm','Hauteur = volume ÷ aire de la base.','80 ÷ 16 = 5 cm.'),
+ N('Une boîte de conserve cylindrique a une base de 50 cm² et une hauteur de 10 cm. Quel est son volume ?',500,'cm³','Volume = aire de la base × hauteur.','50 × 10 = 500 cm³.'),
+ C('Quel solide a deux bases en forme de disque ?',['Le cylindre droit','Le prisme à base triangulaire','Le cube','La pyramide'],'Pense à une boîte de conserve.','Le cylindre droit a deux bases qui sont des disques.')]},
+{u:4,t:'Organisation et traitement des données (2) : le diagramme en bâtons',qs:[
+ N('D’après le diagramme, combien de jus ont été vendus mardi ?',35,'jus','Lis la hauteur du bâton de mardi.','Le bâton de mardi monte jusqu’à 35.',{v:CJ}),
+ C('D’après le diagramme, quel jour a-t-on vendu le moins de jus ?',['Mercredi','Lundi','Mardi','Jeudi'],'Cherche le bâton le plus court.','Mercredi : 15 jus seulement.',{v:CJ}),
+ N('D’après le diagramme, combien de jus ont été vendus en tout ?',100,'jus','Additionne les quatre bâtons.','20 + 35 + 15 + 30 = 100 jus.',{v:CJ}),
+ N('D’après le diagramme, combien de jus de plus a-t-on vendus mardi que lundi ?',15,'jus','Calcule l’écart entre les deux bâtons.','35 − 20 = 15 jus.',{v:CJ}),
+ N('Un jus coûte 4 DH. D’après le diagramme, combien a rapporté la vente de jeudi ?',120,'DH','Lis le nombre de jus de jeudi, puis multiplie.','30 × 4 = 120 DH.',{v:CJ}),
+ C('D’après le diagramme, quel jour a-t-on vendu deux fois plus de jus que mercredi ?',['Jeudi','Mardi','Lundi','Aucun'],'Mercredi : 15. Le double, c’est 30.','Jeudi : 30 jus, c’est 2 × 15.',{v:CJ}),
+ N('D’après le diagramme, combien d’élèves viennent à pied ?',40,'élèves','Lis le bâton « À pied ».','Le bâton « À pied » monte à 40.',{v:CT}),
+ C('D’après le diagramme, quel moyen de transport utilisent 15 élèves ?',['Vélo','Bus','Voiture','À pied'],'Cherche le bâton qui s’arrête à 15.','15 élèves viennent à vélo.',{v:CT})]},
+/* ===== Unité 6 : Ouarzazate ===== */
+{u:5,t:'La division (2) : la division euclidienne',qs:[
+ N('Dans la division euclidienne de 47 par 5, quel est le reste ?',2,'','Cherche le plus grand multiple de 5 qui ne dépasse pas 47.','5 × 9 = 45 et 47 − 45 = 2. Le reste est 2.'),
+ N('Dans la division euclidienne de 47 par 5, quel est le quotient ?',9,'','Combien de fois 5 tient-il dans 47 ?','5 × 9 = 45 ≤ 47 < 50 = 5 × 10. Le quotient est 9.'),
+ N('Calcule le quotient de 1 256 ÷ 8',157,'','Pose la division : 12 centaines, 45 dizaines, 56 unités.','8 × 157 = 1 256 : le quotient est 157, sans reste.'),
+ N('Quel est le reste de la division euclidienne de 100 par 7 ?',2,'','7 × 14 = 98.','100 = 7 × 14 + 2 : le reste est 2.'),
+ C('Dans une division euclidienne par 6, le reste peut être…',['5','6','7','12'],'Le reste est toujours plus petit que le diviseur.','Le reste d’une division par 6 est 0, 1, 2, 3, 4 ou 5.'),
+ N('On range 125 œufs dans des boîtes de 12. Combien de boîtes pleines obtient-on ?',10,'boîtes','12 × 10 = 120.','125 = 12 × 10 + 5 : on remplit 10 boîtes.'),
+ N('On range 125 œufs dans des boîtes de 12. Combien d’œufs restent en dehors des boîtes pleines ?',5,'œufs','Calcule le reste de la division.','125 − 120 = 5 œufs.'),
+ C('Quelle égalité correspond à « 38 divisé par 5 donne 7, reste 3 » ?',['38 = 5 × 7 + 3','38 = 5 × 3 + 7','38 = 7 × 3 + 5','5 = 38 × 7 + 3'],'Dividende = diviseur × quotient + reste.','38 = 5 × 7 + 3, et 3 est plus petit que 5.')]},
+{u:5,t:'Le prisme droit et le cylindre droit (3) : volume et capacité',qs:[
+ N('Un aquarium a un volume de 60 dm³. Combien de litres d’eau peut-il contenir ?',60,'L','1 dm³ = 1 L.','60 dm³ = 60 L.'),
+ N('Une citerne en forme de pavé mesure 2 m × 1 m × 1,5 m. Quelle est sa capacité en litres ?',3000,'L','Calcule le volume en m³, puis convertis.','2 × 1 × 1,5 = 3 m³ = 3 000 L.'),
+ N('Avec π = 3,14, un réservoir cylindrique a un rayon de 1 m et une hauteur de 2 m. Quel est son volume ?',6.28,'m³','Volume = rayon × rayon × π × hauteur.','1 × 1 × 3,14 × 2 = 6,28 m³.'),
+ N('Un prisme droit a un volume de 1 500 cm³. Quelle est sa capacité en litres ?',1.5,'L','1 L = 1 000 cm³.','1 500 ÷ 1 000 = 1,5 L.'),
+ N('Un verre cylindrique a une base de 30 cm² et une hauteur de 10 cm. Combien de centilitres contient-il ?',30,'cL','Volume en cm³, puis 1 cL = 10 cm³.','30 × 10 = 300 cm³ = 300 mL = 30 cL.'),
+ C('1 m³ correspond à…',['1 000 L','100 L','10 L','10 000 L'],'1 m³ = 1 000 dm³.','1 m³ = 1 000 dm³ = 1 000 L.'),
+ N('Une bouteille de 1,5 L est pleine. Combien de cm³ d’eau contient-elle ?',1500,'cm³','1 L = 1 000 cm³.','1,5 × 1 000 = 1 500 cm³.'),
+ N('Une piscine de 10 m × 5 m × 2 m est pleine. Combien de m³ d’eau contient-elle ?',100,'m³','Volume = longueur × largeur × profondeur.','10 × 5 × 2 = 100 m³.')]},
+{u:5,t:'Les relations entre les angles des figures usuelles',qs:[
+ N('La somme des angles d’un triangle est égale à combien de degrés ?',180,'°','Découpe les trois coins et mets-les côte à côte.','Les trois angles forment un angle plat : 180°.'),
+ N('Un triangle a deux angles de 60° et de 50°. Combien mesure le troisième ?',70,'°','La somme vaut 180°.','180 − 60 − 50 = 70°.'),
+ N('Dans un triangle rectangle, un angle aigu mesure 35°. Combien mesure l’autre angle aigu ?',55,'°','L’angle droit mesure déjà 90°.','180 − 90 − 35 = 55°.'),
+ N('Chaque angle d’un triangle équilatéral mesure combien de degrés ?',60,'°','Ses trois angles sont égaux.','180 ÷ 3 = 60°.'),
+ N('La somme des angles d’un quadrilatère est égale à combien de degrés ?',360,'°','Une diagonale partage le quadrilatère en deux triangles.','2 × 180 = 360°.'),
+ N('Un triangle isocèle a un angle principal de 40°. Combien mesure chacun des deux autres angles ?',70,'°','Les deux autres angles sont égaux.','180 − 40 = 140, puis 140 ÷ 2 = 70°.'),
+ N('Un quadrilatère a trois angles de 90°, 90° et 100°. Combien mesure le quatrième ?',80,'°','La somme vaut 360°.','360 − 90 − 90 − 100 = 80°.'),
+ C('Dans un parallélogramme, deux angles qui se suivent ont une somme de…',['180°','90°','360°','270°'],'Les quatre angles font 360°, et les angles opposés sont égaux.','Deux angles consécutifs d’un parallélogramme font 180° à eux deux.')]},
+{u:5,t:'Organisation et traitement des données (3) : la moyenne',qs:[
+ N('D’après le tableau, quelle est la température moyenne de la semaine ?',5,'°C','Additionne les 5 températures, puis divise par 5.','4 + 6 + 3 + 5 + 7 = 25, et 25 ÷ 5 = 5 °C.',{v:TT}),
+ C('D’après le tableau, quel jour a-t-il fait le plus froid ?',['Mercredi','Lundi','Jeudi','Vendredi'],'Cherche la plus petite température.','Mercredi : 3 °C.',{v:TT}),
+ N('D’après le tableau, quel est l’écart entre la température la plus haute et la plus basse ?',4,'°C','Plus haute : 7. Plus basse : 3.','7 − 3 = 4 °C.',{v:TT}),
+ N('Quelle est la moyenne de 12, 15 et 18 ?',15,'','Additionne, puis divise par 3.','12 + 15 + 18 = 45, et 45 ÷ 3 = 15.'),
+ N('Sara a eu 7, 8 et 9 sur 10 à trois contrôles. Quelle est sa moyenne ?',8,'sur 10','Additionne les notes, puis divise par 3.','7 + 8 + 9 = 24, et 24 ÷ 3 = 8.'),
+ N('Quelle est la moyenne de ces trois nombres : 4,5 ; 5,5 ; 6,5 ?',5.5,'','Additionne, puis divise par 3.','4,5 + 5,5 + 6,5 = 16,5, et 16,5 ÷ 3 = 5,5.'),
+ N('La moyenne de 4 notes est 12. Quelle est la somme de ces 4 notes ?',48,'','Moyenne = somme ÷ nombre de notes.','12 × 4 = 48.'),
+ C('Pour calculer une moyenne, on…',['Additionne les valeurs puis divise par leur nombre','Prend la plus grande valeur','Multiplie toutes les valeurs','Prend la première valeur'],'Pense à la moyenne de tes notes.','Moyenne = somme des valeurs ÷ nombre de valeurs.')]},
+{u:5,t:'La division (3) : le quotient décimal exact et approché',qs:[
+ N('Calcule le quotient décimal exact : 7 ÷ 4',1.75,'','Continue la division après la virgule : 7,00 ÷ 4.','7 ÷ 4 = 1,75.'),
+ N('Calcule le quotient décimal exact : 3 ÷ 8',0.375,'','Écris 3 sous la forme 3,000.','3 ÷ 8 = 0,375.'),
+ C('Quel est le quotient de 10 ÷ 3 à 0,1 près par défaut ?',['3,3','3,4','3','3,33'],'10 ÷ 3 = 3,333…','Par défaut, on garde le nombre juste en dessous : 3,3.'),
+ C('Quel est le quotient de 10 ÷ 3 à 0,1 près par excès ?',['3,4','3,3','3,5','4'],'10 ÷ 3 = 3,333…','Par excès, on prend le nombre juste au-dessus : 3,4.'),
+ C('Quel est le quotient de 2 ÷ 3 à 0,01 près par défaut ?',['0,66','0,67','0,6','0,7'],'2 ÷ 3 = 0,666…','À 0,01 près par défaut : 0,66.'),
+ C('Quel est le quotient de 2 ÷ 3 à 0,01 près par excès ?',['0,67','0,66','0,7','0,68'],'2 ÷ 3 = 0,666…','À 0,01 près par excès : 0,67.'),
+ N('Calcule le quotient décimal exact : 45 ÷ 6',7.5,'','6 × 7 = 42, il reste 3, soit 30 dixièmes.','45 ÷ 6 = 7,5.'),
+ C('Quel est le quotient de 22 ÷ 7 à 0,001 près par défaut ?',['3,142','3,143','3,14','3,141'],'22 ÷ 7 = 3,1428…','À 0,001 près par défaut : 3,142.')]},
+{u:5,t:'L’agrandissement et la réduction, la translation',qs:[
+ N('On agrandit un rectangle de 4 cm sur 3 cm avec le coefficient 2. Quelle est sa nouvelle longueur ?',8,'cm','Multiplie chaque longueur par 2.','4 × 2 = 8 cm.'),
+ N('On réduit un segment de 12 cm avec le coefficient 1/3. Quelle est sa nouvelle longueur ?',4,'cm','Prendre 1/3, c’est diviser par 3.','12 ÷ 3 = 4 cm.'),
+ C('Quand on agrandit une figure, ses angles…',['Restent les mêmes','Doublent','Diminuent','Disparaissent'],'Un triangle agrandi garde sa forme.','L’agrandissement et la réduction ne changent pas les angles.'),
+ C('Une translation fait glisser une figure…',['Sans la tourner ni la déformer','En la retournant','En l’agrandissant','En la réduisant'],'Pense à une pièce qu’on pousse sur la table.','La translation fait glisser la figure dans une direction, sans la tourner ni changer sa taille.'),
+ N('Un carré de 5 cm de côté est agrandi avec le coefficient 3. Quel est son nouveau périmètre ?',60,'cm','Nouveau côté : 5 × 3.','15 cm de côté, donc 4 × 15 = 60 cm.'),
+ C('Par une translation, la longueur d’un segment…',['Ne change pas','Double','Diminue de moitié','Dépend de la direction'],'La figure glisse sans se déformer.','La translation conserve les longueurs.'),
+ N('Une photo de 10 cm de large est agrandie à 25 cm de large. Quel est le coefficient d’agrandissement ?',2.5,'','Coefficient = nouvelle longueur ÷ ancienne longueur.','25 ÷ 10 = 2,5.'),
+ N('Un triangle a un périmètre de 18 cm. On le réduit avec le coefficient 1/2. Quel est son nouveau périmètre ?',9,'cm','Toutes les longueurs sont divisées par 2.','18 ÷ 2 = 9 cm.')]},
+{u:5,t:'La proportionnalité (3) : le pourcentage et la vitesse moyenne',qs:[
+ N('Combien font 20 % de 150 DH ?',30,'DH','20 %, c’est 20 pour 100.','150 × 20 ÷ 100 = 30 DH.'),
+ N('Un article à 200 DH bénéficie d’une remise de 25 %. Quel est le montant de la remise ?',50,'DH','25 %, c’est un quart.','200 × 25 ÷ 100 = 50 DH.'),
+ N('Un article à 200 DH bénéficie d’une remise de 25 %. Quel est son nouveau prix ?',150,'DH','Calcule la remise, puis enlève-la.','La remise est de 50 DH, donc 200 − 50 = 150 DH.'),
+ N('Dans une classe de 40 élèves, 10 portent des lunettes. Quel pourcentage des élèves cela représente-t-il ?',25,'%','Combien d’élèves sur 100 ?','10 sur 40, c’est 25 sur 100 : 25 %.'),
+ N('Un car parcourt 240 km en 3 h. Quelle est sa vitesse moyenne, en km/h ?',80,'km/h','Vitesse = distance ÷ durée.','240 ÷ 3 = 80 km/h.'),
+ N('Une voiture roule à 90 km/h pendant 2 h. Quelle distance parcourt-elle ?',180,'km','Distance = vitesse × durée.','90 × 2 = 180 km.'),
+ N('Un cycliste parcourt 45 km à 15 km/h. Combien d’heures roule-t-il ?',3,'h','Durée = distance ÷ vitesse.','45 ÷ 15 = 3 h.'),
+ N('Un train roule à 120 km/h. Quelle distance parcourt-il en 30 min ?',60,'km','30 min, c’est la moitié d’une heure.','120 ÷ 2 = 60 km.')]},
+{u:5,t:'Organisation et traitement des données (4) : le diagramme circulaire',qs:[
+ C('D’après le diagramme, quel sport est le plus choisi ?',['Football','Basket','Natation','Tennis'],'Cherche la plus grande part du disque.','Le football occupe la moitié du disque : 50 %.',{v:PS}),
+ N('D’après le diagramme, quel pourcentage d’élèves préfère le basket ?',25,'%','Lis la part du basket.','Le basket représente 25 %, un quart du disque.',{v:PS}),
+ N('L’école compte 200 élèves. D’après le diagramme, combien préfèrent le football ?',100,'élèves','Le football représente 50 %.','50 % de 200, c’est la moitié : 100 élèves.',{v:PS}),
+ N('L’école compte 200 élèves. D’après le diagramme, combien préfèrent la natation ?',30,'élèves','La natation représente 15 %.','200 × 15 ÷ 100 = 30 élèves.',{v:PS}),
+ N('Dans un diagramme circulaire, le disque entier représente combien de pourcent ?',100,'%','Le disque représente le tout.','Le disque entier représente 100 %.'),
+ N('Un secteur représente 25 % du disque. Quel angle mesure-t-il ?',90,'°','Le disque entier fait un tour : 360°.','25 % de 360°, c’est un quart : 90°.'),
+ N('Un secteur représente la moitié du disque. Quel angle mesure-t-il ?',180,'°','Le disque entier fait 360°.','360 ÷ 2 = 180°.'),
+ C('Quel graphique montre le mieux les parts d’un tout ?',['Le diagramme circulaire','Une liste de prénoms','Une demi-droite graduée','Un calendrier'],'Pense à un gâteau partagé.','Le diagramme circulaire montre la part de chaque catégorie dans le total.')]}];
+LESSONS.forEach((l,i)=>l.n=i+1);
+const STAGES=[];UNITS.forEach((u,ui)=>{const ls=LESSONS.filter(l=>l.u===ui);ls.forEach(l=>STAGES.push({k:'l',u:ui,n:l.n,t:l.t,L:l}));STAGES.push({k:'u',u:ui,t:'Grand défi de '+u.c,L:null})});
+const Q={};LESSONS.forEach(l=>l.qs.forEach((q,j)=>{q.id=l.n+'-'+j;q.u=l.u;q.l=l.n;Q[q.id]=q}));
+STAGES.forEach((s,i)=>{s.i=i;s.ids=s.k==='l'?s.L.qs.map(q=>q.id):LESSONS.filter(l=>l.u===s.u).flatMap(l=>l.qs.map(q=>q.id))});
+const NQUEST=Object.keys(Q).length;
+
+/* ---------- règles du jeu ---------- */
+const NQ=5,BOSS=3,TIME=30000,CAP=20,PIN='1234';
+const PER=3,BOSSWIN=5,STAR=3;              /* Smiles du jeu : jamais plafonnés */
+const MAXST=NQ*PER+BOSSWIN+3*STAR;
+const WHY=['Aide à un camarade','Participation','Effort et persévérance','Travail soigné','Progrès','Esprit d’équipe'];
+const SAD={bleu:['Bleu de Fès','#2438c9','#ffc928'],vert:['Vert zellige','#0b7a55','#fff4dc'],rouge:['Rouge tannerie','#d9553a','#ffc928'],violet:['Violet du souk','#7a3fa8','#ffc928'],turq:['Bleu de Chefchaouen','#13a3a8','#fff4dc'],or:['Or de Ouarzazate','#e0a400','#7a3b1a']};
+const JOK={f:['50/50','Enlève une mauvaise réponse'],s:['Sablier','Ajoute 15 secondes en mode éclair'],b:['Bouclier','Garde ta série après une erreur']};
+const BADGES=[['pas','Premier pas','Termine une première leçon'],['gardien','Vainqueur','Bats un gardien'],['serie','En feu','Fais une série de 5 bonnes réponses'],['eclair','Éclair','Finis une leçon en mode éclair'],['tenace','Tenace','Trouve 5 réponses après une erreur'],['explo','Explorateur','Trouve 3 zelliges cachés'],['or','Chercheur d’or','Réussis 3 questions en or'],['assidu','Assidu','Relève 3 défis du jour'],['maroc','Maroc en or','Obtiens 3 étoiles partout'],
+ ...UNITS.map((u,i)=>['u'+i,'Sceau de '+u.c,'Réussis le grand défi de '+u.c])];
+
+/* ---------- état ---------- */
+const $=i=>document.getElementById(i),app=$('app'),KEY='grand-voyage-6ap-kaizen';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const fr=s=>esc(s).replace(/(\d+|…)\/(\d+|…)/g,'<span class="fr" role="img" aria-label="$1 sur $2"><i>$1</i><i>$2</i></span>');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7),DAY=864e5;
+const pl=(n,w)=>n+' '+w+(Math.abs(n)>1?'s':'');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+const day=t=>new Date(t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const sname=s=>s.k==='l'?'Leçon '+s.n:'Grand défi';
+const LST={};STAGES.forEach((s,i)=>{if(s.k==='l')LST[s.n]=i});
+const U0=UNITS.map((_,u)=>STAGES.findIndex(s=>s.u===u));
+const GIFTS=()=>[['Marque-page',40,20,'mark'],['Choisir la lecture du jour',60,5,'talk'],['Crayon fantaisie',80,25,'pen'],['Choisir le jeu de la récréation',120,5,'ball'],['Jeu de cartes',250,6,'card'],['Livre de poche',350,8,'book']].map(([n,pr,st,ic],i)=>({id:'g'+i,n,pr,st,ic}));
+const newP=(name,id)=>({id:id||uid(),name,stars:STAGES.map(()=>0),run:null,rev:[],goal:null,badges:[],jok:{f:1,s:1,b:1},sad:['bleu'],sd:'bleu',st:{fix:0,tiles:0,gold:0,best:0,days:0},daily:''});
+const demo=()=>{const s={pupils:[],mov:[],orders:[],gifts:GIFTS(),val:{},demo:1,sound:1,open:STAGES.length-1},ago=d=>Date.now()-d*DAY,pat=[3,2,3,1,2,3,2,3,3,2,1,3];
+ [['Aya',9,[1,3],'g4',['pas','gardien','serie','u0'],['bleu','vert']],['Bilal',5,[0],'g2',['pas','gardien','u0'],['bleu']],['Inès',12,[2,4,0],'g5',['pas','gardien','eclair','explo','u0','u1'],['bleu','rouge','turq']],['Rayan',7,[5],null,['pas','gardien','tenace','u0'],['bleu']],['Salma',0,[],null,[],['bleu']],['Taha',4,[2],'g3',['pas','gardien'],['bleu','violet']]].forEach(([name,k,w,goal,b,sad],i)=>{const p=newP(name,'d'+i);for(let x=0;x<k;x++)p.stars[x]=pat[(x+i)%pat.length];p.goal=goal;p.badges=b;p.sad=sad;p.sd=sad[sad.length-1];s.pupils.push(p);
+  for(let x=0;x<k;x++)s.mov.push({id:uid(),p:p.id,n:PER*4+BOSSWIN+STAR*p.stars[x],w:sname(STAGES[x])+', '+UNITS[STAGES[x].u].c,k:'jeu',t:ago(60-4*x)});w.forEach((x,j)=>s.mov.push({id:uid(),p:p.id,n:10,w:WHY[x],k:'classe',t:ago(i%2?9+j:2+j)}));if(k)s.mov.push({id:uid(),p:p.id,n:10,w:'Coffre d’argent',k:'bonus',t:ago(6)})});
+ s.pupils[1].rev=['3-7'];s.pupils[3].rev=['5-3','2-6'];
+ s.orders.push({id:'o0',p:'d3',g:'g0',n:'Marque-page',pr:40,s:'attente',t:ago(1)});s.mov.push({id:uid(),p:'d3',n:-40,w:'Marque-page',k:'boutique',t:ago(1)});s.gifts[0].st--;return s};
+const blank=()=>({pupils:[],mov:[],orders:[],gifts:GIFTS(),val:{},demo:0,sound:1,open:STAGES.length-1,pin:''});
+let S=blank(),U={v:'home'};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const P=()=>S.pupils.find(p=>p.id===U.p),byId=i=>S.pupils.find(p=>p.id===i);
+const bal=p=>S.mov.reduce((a,m)=>a+(m.p===p.id?m.n:0),0);
+const pay=(p,n,w,k,b)=>S.mov.push({id:uid(),p:p.id,n,w,k,b,t:Date.now()});
+const capLeft=p=>{const d=new Date();d.setHours(0,0,0,0);return Math.max(0,CAP-S.mov.reduce((a,m)=>a+(m.p===p.id&&m.k==='bonus'&&m.t>=+d?m.n:0),0))};
+const bonus=(p,n,w)=>{n=Math.min(n,capLeft(p));if(n>0){pay(p,n,w,'bonus');toast(`+${pl(n,'Smile')} : ${esc(w)}`)}return n};
+const OPEN=()=>Math.min(STAGES.length-1,S.open??STAGES.length-1);
+const first0=p=>{const i=p.stars.indexOf(0);return i<0?STAGES.length-1:i};
+const at=p=>Math.min(first0(p),OPEN()),all=p=>!p.stars.includes(0),held=p=>first0(p)>OPEN()&&!all(p);
+const can=(p,i)=>i<=at(p)||p.stars[i]>0,ucan=(p,u)=>STAGES.some((s,j)=>s.u===u&&can(p,j));
+const names=()=>[...S.pupils].sort((a,b)=>a.name.localeCompare(b.name,'fr'));
+const award=(p,id)=>{if(p.badges.includes(id))return;p.badges.push(id);const b=BADGES.find(x=>x[0]===id);toast(`Nouveau badge : ${esc(b[1])}`);sfx('win')};
+const ustars=(p,u)=>STAGES.reduce((a,s,i)=>a+(s.u===u?p.stars[i]:0),0),umax=u=>3*STAGES.filter(s=>s.u===u).length;
+
+/* ---------- sons et effets ---------- */
+let AC;const tone=(f,d,w,t0)=>{try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain(),t=AC.currentTime+(t0||0);o.type=w||'triangle';o.frequency.value=f;g.gain.setValueAtTime(.16,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d)}catch{}};
+const sfx=k=>{if(!S.sound)return;({ok:()=>{tone(660,.15);tone(880,.25,0,.1)},no:()=>tone(220,.25,'sine'),hit:()=>{tone(300,.12,'square');tone(180,.2,'square',.08)},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,.3,0,i*.11)),tap:()=>tone(440,.08,'square'),coin:()=>{tone(988,.1);tone(1319,.25,0,.08)}})[k]?.()};
+const toast=h=>{const d=document.createElement('div');d.innerHTML=h;$('toast').append(d);setTimeout(()=>d.remove(),2800)};
+const confetti=()=>{const c=document.createElement('div');c.className='conf';c.innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#ffc928','#d9553a','#0b7a55','#13a3a8','#fff'][i%5]};animation-delay:${Math.random()*.8}s"></i>`).join('');document.body.append(c);setTimeout(()=>c.remove(),3800)};
+
+/* ---------- dessins ---------- */
+const camelSVG=sd=>{const[,a,b]=SAD[sd]||SAD.bleu;return `<path d="M22 44l-3 26M31 46l1 24M57 46l-1 24M65 42l4 28" stroke="#8a4f22" stroke-width="5" stroke-linecap="round"/><path d="M12 44c0-12 10-14 16-14 4-14 16-16 22-2 8 0 12 2 16 4 6-2 7-12 7-18 2-8 16-7 20 1l1 5-12 2c-1 14-5 26-17 28-18 3-53 6-53-6z" fill="#c8813f"/><path d="M28 30c4-14 16-16 22-2l5 13c-8 4-24 4-31 1z" fill="${a}"/><path d="M26 36c8 3 20 3 27 0l2 5c-8 4-24 4-31 1z" fill="${b}"/><circle cx="82" cy="13" r="2" fill="#2b1608"/><path d="M12 40l-6 12" stroke="#8a4f22" stroke-width="3" stroke-linecap="round"/>`};
+const camel=(c,st,sd)=>`<svg class="${c}" style="${st}" viewBox="0 0 98 74" aria-hidden="true">${camelSVG(sd)}</svg>`;
+const COIN=`<svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="25" r="22" fill="#a87800"/><circle cx="24" cy="23" r="22" fill="#ffc928"/><circle cx="24" cy="23" r="17.500" fill="#ffdc6b" stroke="#d89c00" stroke-width="2"/><ellipse cx="18" cy="19" rx="2.400" ry="3.400" fill="#5a3b00"/><ellipse cx="30" cy="19" rx="2.400" ry="3.400" fill="#5a3b00"/><path d="M14 26q10 13 20 0z" fill="#5a3b00"/></svg>`;
+const STARV=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.500l3.200 6.900 7.500.9-5.600 5.100 1.500 7.400L12 18.100l-6.600 3.700 1.500-7.400L1.300 9.300l7.500-.9z" fill="${on?'#ffc928':'#d4d8f3'}" stroke="${on?'#a87800':'#aab1e0'}"/></svg>`;
+const mini=n=>`<span class="mini">${[1,2,3].map(i=>STARV(i<=n)).join('')}</span>`;
+const FLAME=`<svg viewBox="0 0 24 30" aria-hidden="true"><path d="M12 1c2 6 9 9 9 17a9 9 0 0 1-18 0c0-5 3-7 4-11 1 3 2 4 3 4 0-4 0-7 2-10z" fill="#d9553a"/><path d="M12 14c1 3 5 5 5 9a5 5 0 0 1-10 0c0-3 2-4 3-6 1 1 1 2 2 2z" fill="#ffc928"/></svg>`;
+const TILEV=`<svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 1l4 6 7-1-1 7 6 4-6 4 1 7-7-1-4 6-4-6-7 1 1-7-6-4 6-4-1-7 7 1z" fill="#13a3a8" stroke="#fff" stroke-width="2"/><circle cx="15" cy="15" r="4.500" fill="#ffc928"/></svg>`;
+const LAMP=on=>`<svg viewBox="0 0 24 32" aria-hidden="true"><path d="M12 1v4" stroke="#8a4f22" stroke-width="2"/><path d="M6 8h12l-2-3H8z" fill="${on?'#e0a400':'#aab1e0'}"/><path d="M6 8h12v16l-6 5-6-5z" fill="${on?'#ffc928':'#eef0fb'}" stroke="${on?'#a87800':'#aab1e0'}"/><path d="M12 12v10" stroke="${on?'#d9553a':'#cdd2f2'}" stroke-width="3" stroke-linecap="round"/></svg>`;
+const CHC={bronze:['#c27a3e','Coffre de bronze'],argent:['#c3cbd8','Coffre d’argent'],or:['#ffc928','Coffre d’or']};
+const chestV=(t,open)=>{const c=CHC[t][0];return `<svg viewBox="0 0 120 100" aria-hidden="true">${open?`<circle cx="60" cy="40" r="38" fill="#ffc928" opacity=".35"/><path d="M60 40L30 2M60 40L90 2M60 40L8 22M60 40l52-18" stroke="#ffe27a" stroke-width="4" stroke-linecap="round"/><path d="M18 44l8-26h68l8 26z" fill="#6a3417"/><path d="M18 44l8-26h68l8 26z" fill="none" stroke="${c}" stroke-width="4"/>`:''}<rect x="14" y="44" width="92" height="50" rx="6" fill="#8a4f22"/><path d="M14 56h92v8H14zM28 44h8v50h-8zM84 44h8v50h-8z" fill="${c}"/><path d="M52 50h16v20H52z" fill="${c}" stroke="#5a2f1a" stroke-width="2"/><circle cx="60" cy="58" r="3" fill="#5a2f1a"/>${open?'':`<path d="M14 46c0-22 14-32 46-32s46 10 46 32z" fill="#a0602e"/><path d="M14 40h92v6H14zM28 18h8v24h-8zM84 18h8v24h-8z" fill="${c}"/>`}</svg>`};
+const MEDAL=['#2438c9','#d9553a','#e0962a','#13a3a8','#0b7a55','#7a3fa8','#e0a400','#17207a','#ffc928'];
+const medal=i=>`<svg viewBox="0 0 50 56" aria-hidden="true"><path d="M14 0h9l4 18h-9zM36 0h-9l-4 18h9z" fill="${MEDAL[(i+3)%9]}"/><circle cx="25" cy="35" r="19" fill="${MEDAL[i]}"/><circle cx="25" cy="35" r="14" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><path d="M25 25l3 6.200 6.800.8-5 4.700 1.300 6.700-6.100-3.300-6.100 3.300 1.300-6.700-5-4.700 6.800-.8z" fill="#fff"/></svg>`;
+const JIC={f:`<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18" fill="#2438c9"/><text x="20" y="25" text-anchor="middle" font-size="13" font-weight="700" fill="#fff" font-family="Readex Pro,sans-serif">50/50</text></svg>`,s:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 4h20M10 36h20" stroke="#7a3b1a" stroke-width="4" stroke-linecap="round"/><path d="M12 6c0 10 16 10 16 14s-16 4-16 14h16c0-10-16-10-16-14s16-4 16-14z" fill="#fbe0b0" stroke="#7a3b1a" stroke-width="2"/><path d="M15 32h10l-5-6z" fill="#e0962a"/></svg>`,b:`<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3l15 6v10c0 9-7 15-15 18C12 34 5 28 5 19V9z" fill="#0b7a55"/><path d="M20 8l10 4v7c0 6-4 10-10 13z" fill="#ffc928"/></svg>`};
+const TILE=['#2438c9','#13a3a8','#0b7a55','#d9553a','#7a3fa8','#e0962a'];
+const gate=(i,c)=>`<svg class="${c||''}" viewBox="0 0 80 92" aria-hidden="true"><path d="M6 14h68v78H6z" fill="${TILE[i]}"/><path d="M62 14h12v78H62z" fill="#000" opacity=".18"/><path d="M6 14V6h8v6h8V6h8v6h8V6h8v6h8V6h8v6h6V6h6v8z" fill="${TILE[i]}"/>${[14,26,38,50,62].map(x=>`<path d="M${x} 19l4 4-4 4-4-4z" fill="#ffc928"/><path d="M${x+6} 19l4 4-4 4-4-4z" fill="#fff" opacity=".75"/>`).join('')}<path d="M18 92V58c-5-10 4-26 22-26s27 16 22 26v34z" fill="#fff4dc"/><path d="M23 92V59c-4-8 4-21 17-21s21 13 17 21v33z" fill="#3b1d10"/><path d="M40 38c13 0 21 13 17 21v33H40z" fill="#5a2f1a"/><circle cx="36" cy="70" r="2.500" fill="#ffc928"/><circle cx="44" cy="70" r="2.500" fill="#ffc928"/></svg>`;
+const guard=(i,c)=>`<svg class="${c||''}" viewBox="0 0 90 112" aria-hidden="true"><path d="M14 112c0-36 10-62 31-62s31 26 31 62z" fill="${TILE[i]}"/><path d="M45 52v60" stroke="#000" opacity=".15" stroke-width="4"/><path d="M30 60q15 8 30 0" stroke="#ffc928" stroke-width="3" fill="none"/>${i%2?`<path d="M24 44c0-24 10-34 21-34s21 10 21 34c-4-14-11-19-21-19s-17 5-21 19z" fill="${TILE[i]}"/>`:''}<circle cx="45" cy="38" r="16" fill="#c98a5e"/>${i%2?`<path d="M28 34c2-12 9-16 17-16s15 4 17 16c-5-6-10-8-17-8s-12 2-17 8z" fill="${TILE[i]}"/>`:`<path d="M33 26h24l-3-15H36z" fill="#b3261e"/><path d="M45 11c4 0 7 2 8 7" stroke="#1b1c4a" stroke-width="2" fill="none"/>`}<circle cx="39" cy="38" r="2.400" fill="#2b1608"/><circle cx="51" cy="38" r="2.400" fill="#2b1608"/><path d="M35 32l7 2M55 32l-7 2" stroke="#2b1608" stroke-width="2" stroke-linecap="round"/>${i===0||i===4?`<path d="M31 42q14 20 28 0q-3 13-14 13t-14-13z" fill="#f2f2f2"/>`:`<path d="M39 46q6 5 12 0" stroke="#2b1608" stroke-width="2" fill="none"/>`}<rect x="31" y="72" width="28" height="16" rx="3" fill="#fff4dc" stroke="#7a3b1a" stroke-width="2"/><text x="45" y="84" text-anchor="middle" font-size="11" font-weight="700" fill="#7a3b1a" font-family="Readex Pro,sans-serif">?</text><circle cx="29" cy="80" r="5" fill="#c98a5e"/><circle cx="61" cy="80" r="5" fill="#c98a5e"/></svg>`;
+const ICO={mark:['#0b7a55','<path d="M84 18h34v84l-17-14-17 14z" fill="#ffc928"/><path d="M101 18h17v84l-17-14z" fill="#e0a400"/><path d="M101 34l5 9 10 1-7 7 2 10-10-5-10 5 2-10-7-7 10-1z" fill="#fff"/>'],talk:['#d9553a','<path d="M44 40c20-8 40-6 56 4v52c-16-9-36-11-56-4z" fill="#fff"/><path d="M156 40c-20-8-40-6-56 4v52c16-9 36-11 56-4z" fill="#dfe6f7"/><path d="M54 54q18-5 36 2M54 66q18-5 36 2M110 56q18-7 36-2M110 68q18-7 36-2" stroke="#8d95d6" stroke-width="3" fill="none"/><path d="M100 30l4-12 4 12z" fill="#ffc928"/>'],pen:['#17207a','<g transform="rotate(-32 100 60)"><path d="M46 50h90v20H46z" fill="#ffc928"/><path d="M46 60h90v10H46z" fill="#e0a400"/><path d="M136 50l22 10-22 10z" fill="#fbe0b0"/><path d="M150 56.500l8 3.500-8 3.500z" fill="#1b1c4a"/><path d="M34 50h12v20H34z" fill="#d9553a"/></g>'],ball:['#5cc3ee','<ellipse cx="102" cy="103" rx="34" ry="6" fill="#17207a" opacity=".25"/><circle cx="100" cy="62" r="38" fill="#fff"/><path d="M100 24a38 38 0 0 1 0 76 60 60 0 0 0 0-76z" fill="#d9553a"/><path d="M100 24a38 38 0 0 0 0 76 60 60 0 0 1 0-76z" fill="#ffc928"/>'],card:['#7a3fa8','<g transform="rotate(-14 90 100)"><rect x="62" y="22" width="52" height="76" rx="7" fill="#fff"/><path d="M88 44l12 16-12 16-12-16z" fill="#d9553a"/></g><g transform="rotate(12 100 100)"><rect x="92" y="20" width="52" height="76" rx="7" fill="#e9ecff"/><circle cx="118" cy="58" r="13" fill="#2438c9"/></g>'],book:['#e0962a','<path d="M62 20h70v84H62z" fill="#17207a"/><path d="M62 20h10v84H62z" fill="#0c1250"/><path d="M132 26h6v82H70l-8-4h70z" fill="#fff"/><path d="M84 38h38v8H84zM84 52h24v6H84z" fill="#ffc928"/><path d="M103 72l4 7 8 1-6 6 2 8-8-4-8 4 2-8-6-6 8-1z" fill="#d9553a"/>'],box:['#0b7a55','<path d="M62 52h76v50H62z" fill="#d9553a"/><path d="M56 38h88v16H56z" fill="#ee7a55"/><path d="M93 38h14v64H93z" fill="#ffc928"/><path d="M100 38c-26-4-28-24-14-22 9 1 14 22 14 22s5-21 14-22c14-2 12 18-14 22z" fill="none" stroke="#ffc928" stroke-width="6"/>']};
+const gico=k=>{const[c,s]=ICO[k]||ICO.box;return `<svg style="--c:${c}" viewBox="0 0 200 120" aria-hidden="true">${s}</svg>`};
+const PH='#e8ebfb',CO=['#2438c9','#d9553a','#0b7a55'],PIEC=['#2438c9','#d9553a','#0b7a55','#e0962a','#7a3fa8'];
+const bars=(n,k,c,lab)=>{const u=Math.max(1,Math.ceil(n/k)),cols=u>3?3:u,W=560/cols,rows=Math.ceil(u/cols),H=54;let s='';for(let b=0;b<u;b++){const x0=(b%cols)*W+3,y=Math.floor(b/cols)*(H+10)+3,w=(W-12)/k;for(let j=0;j<k;j++)s+=`<rect x="${x0+j*w}" y="${y}" width="${w}" height="${H}" fill="${b*k+j<n?c:PH}" stroke="#1b1c4a" stroke-width="2"/>`+(lab?`<text x="${x0+(j+.5)*w}" y="${y+34}" text-anchor="middle" font-size="19" font-weight="600" fill="${b*k+j<n?'#fff':'#1b1c4a'}">${lab}</text>`:'')}return[s,rows*(H+10)+2]};
+const tx=(x,y,t,o)=>`<text x="${x}" y="${y}" text-anchor="${o?.a||'middle'}" font-size="${o?.s||17}" font-weight="${o?.w||400}" fill="${o?.f||'#1b1c4a'}">${esc(t)}</text>`;
+const vis=v=>{if(!v)return'';let s='',h=0,al='Dessin d’aide';
+ if(v[0]==='bar'){[s,h]=bars(v[1],v[2],CO[0],v[3]);al=`Unité partagée en ${v[2]} parts égales, ${v[1]} parts coloriées`}
+ else if(v[0]==='two'){v.slice(1).forEach(([n,k],i)=>{const u=Math.max(...v.slice(1).map(([a,b])=>Math.ceil(a/b))),w=(486/u)/k;for(let j=0;j<Math.ceil(n/k)*k;j++)s+=`<rect x="${64+j*w}" y="${h+3}" width="${w}" height="40" fill="${j<n?CO[i]:PH}" stroke="#1b1c4a" stroke-width="${j%k?1.5:2}"/>`;s+=tx(26,h+19,n,{s:18,w:600})+`<path d="M12 ${h+24}h28" stroke="#1b1c4a" stroke-width="2"/>`+tx(26,h+42,k,{s:18,w:600});h+=54});al='Bandes de même longueur pour comparer '+v.slice(1).map(x=>x.join('/')).join(' et ')}
+ else if(v[0]==='tab'){const[,ti,hd,rows]=v,cw=556/hd.length,rh=40;s=tx(2,22,ti,{a:'start',w:600});[hd,...rows].forEach((r,i)=>r.forEach((c,j)=>{s+=`<rect x="${2+j*cw}" y="${34+i*rh}" width="${cw}" height="${rh}" fill="${i===0||j===0?'#e9ecff':'#fff'}" stroke="#1b1c4a" stroke-width="1.5"/>`+tx(2+(j+.5)*cw,34+i*rh+26,c,{w:i===0||j===0?600:400})}));h=36+(rows.length+1)*rh;al=ti+'. '+rows.map(r=>r.map((c,j)=>hd[j]+' '+c).join(', ')).join(' ; ')}
+ else if(v[0]==='chart'){const[,ti,lb,vals]=v,mx=Math.ceil(Math.max(...vals)/10)*10,st=mx>40?10:5,H0=230,ph=180,bw=560/lb.length;s=tx(2,22,ti,{a:'start',w:600});for(let g=0;g<=mx;g+=st){const y=H0-g/mx*ph;s+=`<path d="M44 ${y}H558" stroke="#cdd2f2"/>`+tx(36,y+5,g,{a:'end',s:14})}
+  lb.forEach((l,i)=>{const bh=vals[i]/mx*ph,x=48+i*((510)/lb.length)+14,w=510/lb.length-28;s+=`<rect x="${x}" y="${H0-bh}" width="${w}" height="${bh}" fill="${PIEC[i%5]}" rx="3"/>`+tx(x+w/2,H0+22,l,{s:15})});s+=`<path d="M44 ${H0}H558" stroke="#1b1c4a" stroke-width="2"/>`;h=H0+32;al=ti+'. '+lb.map((l,i)=>l+' : '+vals[i]).join(', ')}
+ else if(v[0]==='pie'){const[,ti,lb,vals]=v,cx=130,cy=150,r=105,tot=vals.reduce((a,b)=>a+b,0);let a0=-Math.PI/2;s=tx(2,22,ti,{a:'start',w:600});
+  vals.forEach((x,i)=>{const a1=a0+x/tot*2*Math.PI,lg=a1-a0>Math.PI?1:0;s+=`<path d="M${cx} ${cy}L${cx+r*Math.cos(a0)} ${cy+r*Math.sin(a0)}A${r} ${r} 0 ${lg} 1 ${cx+r*Math.cos(a1)} ${cy+r*Math.sin(a1)}z" fill="${PIEC[i%5]}" stroke="#fff" stroke-width="2"/>`;a0=a1});
+  lb.forEach((l,i)=>{s+=`<rect x="280" y="${70+i*40}" width="22" height="22" rx="4" fill="${PIEC[i%5]}"/>`+tx(312,70+i*40+17,l+' : '+vals[i]+' %',{a:'start'})});h=265;al=ti+'. '+lb.map((l,i)=>l+' '+vals[i]+' %').join(', ')}
+ return `<div class="vis"><svg viewBox="0 0 560 ${h}" role="img" aria-label="${esc(al)}" font-family="Readex Pro,sans-serif">${s}</svg></div>`};
+
+/* ---------- monuments des villes ---------- */
+const win=(x,y,c='#17207a')=>`<path d="M${x} ${y+12}v-7a4 4 0 0 1 8 0v7z" fill="${c}"/>`;
+const crn=(x,y,n,c)=>Array.from({length:n},(_,i)=>`<path d="M${x+i*8} ${y}h5v6h-5z" fill="${c}"/>`).join('');
+const MARK=[
+ `<path d="M10 74h60l-6-8H18z" fill="#8a5a3c"/><path d="M31 66l4-42h12l4 42z" fill="#fff"/><path d="M42 24h5l4 42h-9z" fill="#cfd8ef"/><path d="M33 46h16l1 9H32z" fill="#d9553a"/><path d="M33 13h16v11H33z" fill="#ffc928"/><path d="M30 13l11-9 11 9z" fill="#d9553a"/>`,
+ `<path d="M8 38h30v36H8z" fill="#5aa9ee"/><path d="M34 24h36v50H34z" fill="#8fcbfa"/><path d="M58 24h12v50H58z" fill="#5aa9ee"/><path d="M6 34h33v6H6zM32 19h40v6H32z" fill="#fff"/>${win(16,46)}${win(40,34)}${win(52,34)}<path d="M43 74V61a7 7 0 0 1 14 0v13z" fill="#17207a"/>`,
+ `<path d="M8 26h64v48H8z" fill="#e8c48e"/><path d="M60 26h12v48H60z" fill="#c99a5e"/><path d="M4 26l6-10h60l6 10z" fill="#0b7a55"/><path d="M26 74V50a14 14 0 0 1 28 0v24z" fill="#17207a"/><path d="M22 74V50a18 18 0 0 1 36 0v24" fill="none" stroke="#2438c9" stroke-width="4"/>${win(11,54,'#0b7a55')}${win(62,54,'#0b7a55')}`,
+ `<path d="M4 54h72v20H4z" fill="#dfe6f7"/><path d="M28 14h22v60H28z" fill="#fff4dc"/><path d="M42 14h8v60h-8z" fill="#d8c39a"/><path d="M28 24h22v5H28zM28 46h22v4H28z" fill="#0b7a55"/><path d="M33 6h12v9H33z" fill="#fff4dc"/><path d="M33 6l6-6 6 6z" fill="#0b7a55"/>${win(35,32)}${win(9,60)}${win(62,60)}`,
+ `<path d="M6 48h68v26H6z" fill="#d9553a"/>${crn(6,43,9,'#d9553a')}<path d="M28 18h24v56H28z" fill="#ee7a55"/><path d="M43 18h9v56h-9z" fill="#c24a31"/>${crn(28,13,3,'#ee7a55')}<path d="M35 6h9v12h-9z" fill="#ee7a55"/><circle cx="39.500" cy="4" r="3" fill="#ffc928"/>${win(35,26)}${win(12,56)}${win(60,56)}<path d="M33 74V58a6 6 0 0 1 12 0v16z" fill="#5a1d14"/>`,
+ `<path d="M20 40h42v34H20z" fill="#c9793f"/><path d="M5 26h20v48H5zM56 26h20v48H56z" fill="#e59a58"/><path d="M18 26h7v48h-7zM69 26h7v48h-7z" fill="#b3642f"/>${crn(5,20,2,'#e59a58')}${crn(56,20,2,'#e59a58')}${crn(27,35,4,'#c9793f')}${win(9,34)}${win(60,34)}<path d="M33 74V58a8 8 0 0 1 16 0v16z" fill="#4a2410"/>`];
+const mark=(i,c)=>`<svg class="${c||''}" viewBox="0 0 80 76" aria-hidden="true">${MARK[i]}</svg>`;
+
+/* ---------- carte du Maroc ---------- */
+const WIDE=[[.12,.27],[.4,.33],[.74,.32],[.86,.62],[.52,.68],[.17,.86]],TALL=[[.24,.14],[.66,.26],[.27,.41],[.66,.55],[.27,.71],[.6,.9]];
+const mapHTML=p=>{const W=Math.max(300,U.v==='home'&&innerWidth>820?Math.min(1100,innerWidth*.94)*.57:Math.min(1100,innerWidth-32)),tall=W<640,H=tall?800:600,pos=tall?TALL:WIDE,cu=p?STAGES[at(p)].u:0,pt=pos.map(([x,y])=>[x*W,y*H]);
+ const seg=(a,b)=>{const m=(a[1]+b[1])/2,far=Math.abs(b[0]-a[0])>90&&!tall;return far?`C${(a[0]+b[0])/2} ${a[1]+34} ${(a[0]+b[0])/2} ${b[1]+34} ${b[0]} ${b[1]}`:`C${a[0]+(tall?0:90)} ${m} ${b[0]+(tall?0:90)} ${m} ${b[0]} ${b[1]}`};
+ const road=n=>`M${pt[0]}`+pt.slice(1,n+1).map((q,i)=>seg(pt[i],q)).join('');
+ const band=(y,a,c)=>`<path d="M0 ${H*y}C${W*.2} ${H*(y-a)} ${W*.35} ${H*(y+a)} ${W*.55} ${H*y}S${W*.85} ${H*(y-a)} ${W} ${H*(y+a*.4)}V${H}H0z" fill="${c}"/>`;
+ const peak=(x,s,c)=>`<path d="M${W*x-s*70} ${H*.24}Q${W*x-s*20} ${H*.17} ${W*x} ${H*.24-s*78}Q${W*x+s*24} ${H*.18} ${W*x+s*80} ${H*.24}z" fill="${c}"/><path d="M${W*x} ${H*.24-s*78}l${s*13} ${s*24}-${s*9}-${s*5}-${s*8} ${s*7}-${s*8}-${s*6}z" fill="#fff"/>`;
+ const palm=(x,y)=>`<g transform="translate(${W*x} ${H*y})"><path d="M0 0q5-20 1-38" stroke="#7a4524" stroke-width="5" fill="none"/><path d="M1-38q-18-10-24 6 12-8 24-6 14-14 25 3-13-5-25-3-4-18-18-17 14 5 18 17 6-16 18-14-12 4-18 14" fill="#0b7a55"/></g>`;
+ return `<div class="map" id="map"><svg viewBox="0 0 ${W} ${H}" height="${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#5cc3ee"/><stop offset="1" stop-color="#d8f1f5"/></linearGradient></defs><rect width="${W}" height="${H*.4}" fill="url(#sky)"/><circle cx="${W*.9}" cy="${H*.09}" r="26" fill="#ffc928"/>${peak(.55,1.1,'#7f8fd8')}${peak(.7,.8,'#98a6e4')}${peak(.92,1,'#6c7dcb')}${band(.22,.03,'#8cc88a')}${band(.42,.04,'#f3c56e')}${band(.58,.04,'#ee9a57')}${band(.77,.05,'#dd7440')}<path d="${road(5)}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="22" stroke-linecap="round"/><path d="${road(cu)}" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/><path d="${road(5)}" fill="none" stroke="#2438c9" stroke-width="3" stroke-dasharray="9 11"/>${palm(tall?.86:.28,tall?.44:.62)}${palm(tall?.1:.94,tall?.6:.9)}${palm(tall?.16:.7,tall?.93:.93)}</svg>`+
+ UNITS.map((u,i)=>{const off=!p||!ucan(p,i),st=p?ustars(p,i):0;return `<button class="stop${p&&i===cu&&!all(p)?' now':''}" style="left:${pos[i][0]*100}%;top:${pos[i][1]*100}%" data-a="city" data-i="${i}" ${off?'disabled':''} aria-label="Unité ${i+1}, ${u.c}, ${u.t}, ${off?'à venir':st+' étoiles sur '+umax(i)}">${mark(i)}<b>${u.c}</b><span>${p&&!off?STARV(1)+' '+st+' / '+umax(i):'Unité '+(i+1)}</span></button>`}).join('')+
+ (p?camel('camel',`left:${pos[cu][0]*100}%;top:${pos[cu][1]*100}%${pos[cu][0]>.5?';transform:translate(-120px,-46%)':''}`,p.sd):'')+`</div>`};
+
+/* ---------- partie ---------- */
+const cur=()=>U.v==='review'?U.rv:P()?.run;
+const deal=r=>{const q=Q[r.queue[r.i]];r.done=null;r.tries=0;r.no=[];r.tout=0;r.dl=0;r.rem=null;r.order=q.t==='c'?shuf(q.a.map((_,i)=>i)):[]};
+const arm=r=>{if(r&&r.mode==='eclair'&&!r.done&&!r.tout){r.dl=Date.now()+(r.rem??TIME);r.rem=null}};
+const pause=r=>{if(r&&r.dl&&!r.done&&!r.tout){r.rem=Math.max(3000,r.dl-Date.now());r.dl=0}};
+const startStage=(p,s,mode)=>{const st=STAGES[s];let m=shuf(st.ids);if(st.k==='u'){const by={};m.forEach(id=>(by[Q[id].l]=by[Q[id].l]||[]).push(id));const ls=Object.values(by);m=[];for(let k=0;m.length<st.ids.length&&k<20;k++)ls.forEach(a=>{if(a[k])m.push(a[k])});m=[...shuf(m.slice(0,NQ+BOSS)),...m.slice(NQ+BOSS)]}
+ p.run={kind:'stage',s,mode,queue:m.slice(0,NQ+BOSS),spare:m.slice(NQ+BOSS),nq:NQ,hp:BOSS,i:0,got:0,fix:0,miss:0,left:[],streak:0,best:0,shield:0,gold:Math.floor(Math.random()*NQ),tile:{i:Math.floor(Math.random()*NQ),x:8+Math.random()*50,y:10+Math.random()*40,f:0}};deal(p.run)};
+const startDaily=p=>{const pool=shuf(Object.values(Q).filter(q=>p.stars[LST[q.l]]).map(q=>q.id));p.run={kind:'daily',s:-1,mode:'calme',queue:pool.slice(0,4),spare:[],nq:4,hp:0,i:0,got:0,fix:0,miss:0,left:[],streak:0,best:0,shield:0,gold:Math.floor(Math.random()*4),tile:{i:-1}};deal(p.run)};
+const num=x=>{const t=String(x).replace(/[\s\u00a0\u202f]/g,'').replace(',','.');return /^\d+(\.\d+)?$/.test(t)?+t:NaN};
+const boss=r=>r.kind==='stage'&&r.i>=r.nq;
+const judge=(ok,k)=>{const r=cur(),p=P(),rv=U.v==='review';if(!r||r.done)return;const id=r.queue[r.i],clean=r.tries===0;
+ if(ok){r.done={ok:1};if(rv){pay(p,PER,'Révision, leçon '+Q[id].l,'jeu');r.g+=PER;p.rev=p.rev.filter(x=>x!==id);sfx('ok')}
+  else{const left=r.dl?r.dl-Date.now():0;r.dl=0;r.streak++;r.best=Math.max(r.best,r.streak);p.st.best=Math.max(p.st.best,r.streak);
+   if(!clean){r.fix++;p.st.fix++;r.miss++}
+   if(boss(r)){r.hp--;r.hit=1;sfx('hit')}else{r.got++;sfx('ok')}
+   if(r.streak>=3)bonus(p,1,'série de '+r.streak);if(r.streak>=5)award(p,'serie');
+   if(r.i===r.gold&&!boss(r)){p.st.gold++;bonus(p,3,'question en or');if(p.st.gold>=3)award(p,'or')}
+   if(r.mode==='eclair'&&!r.tout&&left>=TIME/2)bonus(p,1,'réponse rapide');
+   if(p.st.fix>=5)award(p,'tenace')}}
+ else{if(k!=null)r.no.push(k);if(!rv){if(r.shield){r.shield=0;toast('Le bouclier garde ta série')}else r.streak=0}sfx('no');
+  r.tries=Math.floor(r.tries)+1;if(r.tries>1){r.done={ok:0};r.dl=0;if(!rv){r.miss++;if(boss(r))r.queue.push(r.spare.pop()||pickOne(r.queue.slice(0,r.nq)));else if(r.kind==='stage')r.left.push(id)}}}
+ U.a=U.b='';save();render();($('next')||$('num')||app.querySelector('.opts button:not(:disabled)'))?.focus({preventScroll:!r.done});if(r.done)$('next')?.scrollIntoView({block:'nearest'})};
+const finish=()=>{const p=P(),r=p.run;p.run=null;
+ if(r.kind==='daily'){p.daily=today();p.st.days++;if(p.st.days>=3)award(p,'assidu');save();sfx('win');return go('end',{res:{daily:1,got:r.got,n:r.queue.length,best:r.best,gain:0,chest:{t:r.miss?'argent':'or',taps:0}}})}
+ const s=r.s,st=STAGES[s],first=!p.stars[s],stars=r.miss<=1?3:r.miss<=3?2:1,prev=p.stars[s],ns=Math.max(0,stars-prev),gain=(first?r.got*PER+BOSSWIN:0)+ns*STAR;
+ if(gain)pay(p,gain,sname(st)+', '+UNITS[st.u].c+(first?'':', nouvelles étoiles'),'jeu');p.stars[s]=Math.max(prev,stars);
+ if(first)p.rev.push(...r.left.filter(x=>!p.rev.includes(x)));
+ award(p,'pas');award(p,'gardien');if(r.mode==='eclair')award(p,'eclair');if(st.k==='u')award(p,'u'+st.u);if(all(p)&&p.stars.every(x=>x===3))award(p,'maroc');
+ const t=stars===3||st.k==='u'?'or':stars===2?'argent':'bronze';
+ save();sfx('win');go('end',{res:{s,stars,prev,first,gain,got:r.got,fix:r.fix,best:r.best,left:first?r.left.length:0,mode:r.mode,chest:{t,taps:0}}})};
+const roll=(p,t)=>{const it=[],amt={bronze:3,argent:5,or:8}[t],gj=()=>{const k=pickOne(Object.keys(JOK));p.jok[k]++;it.push(['j',k])};
+ const n=bonus(p,amt,CHC[t][1]);if(n)it.push(['s',n]);else gj();
+ if(t!=='bronze'||Math.random()<.5)gj();
+ const free=Object.keys(SAD).filter(k=>!p.sad.includes(k));if(free.length&&(t==='or'&&Math.random()<.6||(t==='argent'&&Math.random()<.25))){const k=pickOne(free);p.sad.push(k);it.push(['t',k])}
+ return it};
+const itemHTML=([k,v])=>k==='s'?`<div>${COIN}<span><b>+${pl(v,'Smile')}</b><br>dans ton portefeuille</span></div>`:k==='j'?`<div>${JIC[v]}<span><b>Joker ${JOK[v][0]}</b><br>${JOK[v][1]}</span></div>`:`<div><svg viewBox="0 0 98 74" aria-hidden="true">${camelSVG(v)}</svg><span><b>Nouveau tapis : ${SAD[v][0]}</b><br>Habille ton chameau dans « Mon chameau »</span></div>`;
+
+/* ---------- écrans élève ---------- */
+const purse=p=>`<button class="purse" data-a="wallet" aria-label="Mon portefeuille, ${bal(p)} Smiles">${COIN}${pl(bal(p),'Smile')}</button>`;
+const goalBox=p=>{const g=S.gifts.find(g=>g.id===p.goal);if(!g)return'';const b=bal(p);return `<div class="goal"><div class="row top"><b>Mon objectif : ${esc(g.n)}</b><span>${b>=g.pr?'Tu peux le demander à la boutique':'Encore '+pl(g.pr-b,'Smile')}</span></div><div class="bar"><i style="width:${Math.max(0,Math.min(100,b/g.pr*100))}%"></i></div></div>`};
+const FEAT=[[mark(0),'6 villes, une par unité du programme'],[STARV(1),'32 leçons dans l’ordre de l’année'],[guard(0),'Un gardien à battre à chaque leçon'],[chestV('or'),'Un coffre surprise à la fin'],[TILEV,'Des zelliges cachés à trouver'],[medal(4),`${BADGES.length} badges et sceaux à collectionner`]];
+const stLabel=(p,i)=>{const st=STAGES[i];return st.k==='l'?`Leçon ${st.n}`:'Grand défi'};
+const V={
+home:()=>`<div class="home"><div class="wrap" style="padding:0;align-content:start"><h1>Le grand voyage</h1><p>Tout le programme de mathématiques de 6e année primaire, de Tanger à Ouarzazate. Chaque ville est une unité, chaque leçon a son gardien, et des surprises t’attendent tout le long du chemin.</p><div class="feat">${FEAT.map(([s,t])=>`<div>${s}<span>${t}</span></div>`).join('')}</div><div class="card"><h3>Qui joue aujourd’hui ?</h3>${S.pupils.length?`<div class="names">${names().map(p=>`<button data-a="pick" data-i="${p.id}" dir="auto">${esc(p.name)}</button>`).join('')}</div>`:'<p>La liste est vide. L’enseignant peut ajouter les élèves dans son espace.</p>'}${S.demo?'<p class="small">Élèves et cadeaux fictifs, pour la démonstration.</p>':''}</div><div class="row"><button class="line" data-a="login">Espace enseignant</button><button class="line" data-a="sound" aria-pressed="${!!S.sound}">Son : ${S.sound?'oui':'non'}</button></div></div>${mapHTML(null)}</div>`,
+map:()=>{const p=P(),c=at(p),r=p.run,dd=p.daily===today(),canD=LESSONS.some(l=>p.stars[LST[l.n]]),st=STAGES[c],tot=p.stars.reduce((a,b)=>a+b,0);return `<div class="row top"><div><h1 dir="auto">Bonjour ${esc(p.name)}</h1><p>${all(p)?`Tu as fini tout le programme ! ${tot<3*STAGES.length?'Rejoue pour gagner toutes les étoiles : il t’en manque '+(3*STAGES.length-tot)+'.':'Toutes les étoiles sont à toi, bravo !'}`:held(p)?`Bravo, tu es à jour avec ta classe. La suite s’ouvrira quand ton enseignant avancera dans le programme.`:`Prochaine étape à ${UNITS[st.u].c} : ${stLabel(p,c)}, ${esc(st.t.toLowerCase())}.`}</p></div>${purse(p)}</div>
+<div class="menu"><button class="go" data-a="${r&&r.kind==='stage'?'resume':held(p)||all(p)?'city':'mode'}" data-i="${r&&r.kind==='stage'?r.s:held(p)||all(p)?st.u:c}">${STARV(1)}${r?(r.kind==='daily'?'Continuer le défi du jour':'Continuer : '+stLabel(p,r.s)):held(p)||all(p)?'Rejouer pour plus d’étoiles':'Jouer : '+stLabel(p,c)}</button>
+<button class="daily" data-a="daily" ${!canD||dd||r?'disabled':''}>${chestV('argent')}<span>${dd?'Défi du jour relevé. Reviens demain !':canD?'Défi du jour : 4 questions et un coffre':'Défi du jour : termine d’abord une leçon'}</span></button>
+${p.rev.length?`<button data-a="review">${FLAME}Revoir ${pl(p.rev.length,'question')}</button>`:''}<button data-a="collec"><svg viewBox="0 0 98 74" aria-hidden="true">${camelSVG(p.sd)}</svg>Mon chameau et mes badges (${p.badges.length}/${BADGES.length})</button><button data-a="shop">${gico('box')}Boutique des cadeaux</button></div>
+${goalBox(p)}${mapHTML(p)}<div class="row"><button class="line" data-a="home">Changer de joueur</button><button class="line" data-a="sound" aria-pressed="${!!S.sound}">Son : ${S.sound?'oui':'non'}</button></div>`},
+city:()=>{const p=P(),u=UNITS[U.u],a=at(p);return `<div class="card slim"><div class="duel">${mark(U.u)}<div style="display:grid;gap:10px"><p class="small">Unité ${U.u+1} sur 6</p><h1>${u.c}</h1><p>${u.t}. ${u.g} garde chaque leçon de la ville.</p><div class="row">${STARV(1)}<b>${ustars(p,U.u)} / ${umax(U.u)} étoiles</b></div></div></div>
+<div class="list">${STAGES.map((s,i)=>s.u!==U.u?'':(()=>{const off=!can(p,i),stt=p.stars[i];return `<div><span class="w"><b>${s.k==='l'?'Leçon '+s.n:'Grand défi de '+u.c}</b><br><span class="small">${s.k==='l'?esc(s.t):'Révision de toute l’unité, avec le sceau de '+u.c+' à gagner'}</span></span>${stt?mini(stt):''}<button class="${!off&&!stt?'go':''}" data-a="mode" data-i="${i}" ${off?'disabled':''}>${off?(i>first0(p)?'Après la leçon précédente':'Ouvre bientôt'):stt?'Rejouer':'Jouer'}</button></div>`})()).join('')}</div>
+<button class="line" data-a="map" style="justify-self:start">Retour à la carte</button></div>`},
+mode:()=>{const p=P(),st=STAGES[U.s],u=UNITS[st.u],rec=p.stars[U.s];return `<div class="card slim"><div class="duel">${guard(st.u)}<div style="display:grid;gap:12px"><p class="small">${u.c} · ${st.k==='l'?'Leçon '+st.n:'Grand défi de l’unité '+(st.u+1)}</p><h1>${esc(st.k==='l'?st.t:'Grand défi de '+u.c)}</h1><p>${u.g} garde la porte. Réponds à ${NQ} questions pour arriver jusqu’à la porte, puis à ${BOSS} questions pour éteindre ses ${BOSS} lanternes.${st.k==='u'?' Les questions viennent de toutes les leçons de la ville.':''}</p>${rec?`<div class="row">${mini(rec)}<span class="small">Ton record. ${rec<3?'Fais mieux pour gagner des étoiles et des Smiles.':'Tu peux rejouer pour les coffres.'}</span></div>`:''}</div></div>
+<h3>Choisis ton mode</h3><div class="modes"><button data-a="begin" data-i="calme"><b>Tranquille</b>Sans chrono. Prends tout ton temps pour réfléchir.</button><button class="go" data-a="begin" data-i="eclair"><b>Éclair</b>30 secondes par question. Un Smile bonus pour chaque réponse rapide, et un badge à la clé.</button></div><p class="small">Dans les deux modes, une erreur ne fait rien perdre : tu as un indice et une seconde chance. Pour 3 étoiles, fais au plus une erreur.</p><button class="line" data-a="city" data-i="${st.u}" style="justify-self:start">Retour à ${u.c}</button></div>`},
+play:()=>playHTML(),review:()=>playHTML(),
+bossin:()=>{const r=P().run,st=STAGES[r.s];return `<div class="card slim"><div class="duel">${guard(st.u)}<div style="display:grid;gap:12px"><p class="small">Tu es arrivé à la porte !</p><h1>${UNITS[st.u].g}</h1><p>« Pour passer, éteins mes ${BOSS} lanternes. Chaque bonne réponse en éteint une. Si tu te trompes, je te pose une autre question : tu ne peux pas perdre, seulement apprendre ! »</p><div class="row">${Array.from({length:BOSS},()=>LAMP(1)).join('')}</div><button class="go" data-a="fight" style="justify-self:start">Relever le défi</button></div></div></div>`},
+end:()=>{const p=P(),r=U.res,c=r.chest,st=r.daily?null:STAGES[r.s],nx=r.daily?-1:r.s+1,canNext=!r.daily&&r.first&&nx<STAGES.length&&nx<=at(p);return `<div class="card slim"><h1>${r.daily?'Défi du jour relevé !':st.k==='u'?'Sceau de '+UNITS[st.u].c+' gagné !':r.first?'Leçon réussie !':'Leçon rejouée !'}</h1>
+${r.daily?`<p>${r.got} bonnes réponses sur ${r.n}. Reviens demain pour un nouveau défi et un nouveau coffre.</p>`:`<div class="stars" role="img" aria-label="${r.stars} étoiles sur 3">${[1,2,3].map(i=>STARV(i<=r.stars)).join('')}</div><p>${r.stars===3?'Trois étoiles : un parcours presque sans faute !':r.stars===2?'Deux étoiles. Une ou deux erreurs de moins et tu décroches la troisième.':'Une étoile : la porte est ouverte. Rejoue quand tu veux pour en gagner d’autres.'}${r.fix?` Tu as trouvé ${pl(r.fix,'réponse')} après une erreur : c’est comme ça qu’on apprend.`:''}${r.best>=3?` Meilleure série : ${r.best}.`:''}</p>`}
+${r.gain?`<div class="gain">${COIN}<div><h3>+${r.gain} Smiles</h3><p>${r.first?`${r.got*PER} pour tes bonnes réponses, ${BOSSWIN} pour le gardien${r.stars?` et ${r.stars*STAR} pour tes étoiles`:''}.`:'Pour tes nouvelles étoiles.'} Tu as ${pl(bal(p),'Smile')}.</p></div></div>`:''}
+<div class="chest">${c.open?`${chestV(c.t,1)}<h3>${CHC[c.t][1]} ouvert !</h3><div class="loot">${c.items.map(itemHTML).join('')}</div>`:`<button data-a="tap" aria-label="Ouvrir le ${CHC[c.t][1].toLowerCase()}" class="${c.taps?'shake':''}" id="chestb">${chestV(c.t)}</button><h3>${CHC[c.t][1]}</h3><p>${['Touche le coffre trois fois pour l’ouvrir.','Encore deux fois…','Encore une fois !'][c.taps]}</p>`}</div>
+${r.left?`<p>${pl(r.left,'question')} à revoir quand tu veux : chacune rapporte ${pl(PER,'Smile')}. Rien n’est perdu.</p>`:''}
+<div class="row">${canNext?`<button class="go" data-a="mode" data-i="${nx}">${STAGES[nx].u!==st.u?'En route pour '+UNITS[STAGES[nx].u].c:'Étape suivante : '+stLabel(p,nx)}</button>`:''}${!r.daily&&r.stars<3?`<button data-a="mode" data-i="${r.s}">Rejouer pour plus d’étoiles</button>`:''}<button data-a="map">Retour à la carte</button></div></div>`},
+revend:()=>`<div class="card slim"><h1>Révision terminée</h1><div class="gain">${COIN}<div><h3>${U.g?`+${U.g} Smiles`:'Merci d’avoir essayé'}</h3><p>${P().rev.length?`Il reste ${pl(P().rev.length,'question')}. Tu peux demander une explication à ton enseignant.`:'Tout est compris, bravo !'}</p></div></div><button class="go" data-a="map" style="justify-self:start">Retour à la carte</button></div>`,
+collec:()=>{const p=P();return `<div class="card slim"><h1>Mon chameau</h1><div class="big"><svg viewBox="0 0 98 74" role="img" aria-label="Ton chameau avec le tapis ${SAD[p.sd][0]}">${camelSVG(p.sd)}</svg></div><h3>Tapis</h3><div class="saddles">${Object.entries(SAD).map(([k,[n,a,b]])=>p.sad.includes(k)?`<button data-a="sd" data-i="${k}" aria-pressed="${p.sd===k}" style="--c:${a};--d:${b}"><i></i>${n}</button>`:`<button disabled style="--c:#d4d8f3;--d:#aab1e0"><i></i>À trouver dans un coffre</button>`).join('')}</div>
+<h3>Mes jokers</h3><div class="loot">${Object.entries(JOK).map(([k,[n,d]])=>`<div style="background:var(--soft)">${JIC[k]}<span><b>${n} × ${p.jok[k]}</b><br>${d}</span></div>`).join('')}</div>
+<h3>Mes sceaux des villes</h3><div class="badges">${UNITS.map((u,i)=>`<div class="${p.badges.includes('u'+i)?'':'off'}">${mark(i)}<b>${u.c}</b>Grand défi de l’unité ${i+1}</div>`).join('')}</div>
+<h3>Mes badges : ${p.badges.filter(b=>b[0]!=='u').length} sur ${BADGES.length-UNITS.length}</h3><div class="badges">${BADGES.slice(0,BADGES.length-UNITS.length).map(([k,n,d],i)=>`<div class="${p.badges.includes(k)?'':'off'}">${medal(i)}<b>${n}</b>${d}</div>`).join('')}</div>
+<p class="small">Meilleure série : ${p.st.best}. Zelliges trouvés : ${p.st.tiles}. Questions en or réussies : ${p.st.gold}. Défis du jour : ${p.st.days}.</p><button class="go" data-a="map" style="justify-self:start">Retour à la carte</button></div>`},
+wallet:()=>{const p=P(),m=S.mov.filter(m=>m.p===p.id),sum=k=>m.filter(x=>x.k===k).reduce((a,x)=>a+x.n,0);return `<div class="card slim"><h1>Mon portefeuille</h1><div class="pocket">${COIN}<div><b>${bal(p)}</b>Smiles à utiliser</div></div><p>${pl(sum('jeu'),'Smile')} gagnés dans le jeu, ${pl(sum('bonus'),'Smile')} en bonus et ${pl(sum('classe'),'Smile')} en classe.</p><div class="list">${m.length?m.slice().sort((a,b)=>b.t-a.t).map(x=>`<div><span class="w"><b>${esc(x.w)}</b><br><span class="small">${{jeu:'Dans le jeu',bonus:'Bonus et surprises',classe:'En classe',boutique:'À la boutique'}[x.k]}, ${day(x.t)}</span></span><b>${x.n>0?'+':'−'}${Math.abs(x.n)}</b></div>`).join(''):'<p>Joue la première leçon pour gagner tes premiers Smiles.</p>'}</div><div class="row"><button class="go" data-a="shop">Boutique des cadeaux</button><button data-a="map">Retour à la carte</button></div></div>`},
+shop:()=>{const p=P(),b=bal(p),o=S.orders.filter(o=>o.p===p.id&&o.s==='attente');return `<div class="row top"><div><h1>Boutique des cadeaux</h1><p>Choisis ici, puis va chercher ton cadeau à la boutique de l’école.</p></div>${purse(p)}</div>${o.length?`<div class="card"><h3>Mes demandes</h3><div class="list">${o.map(x=>`<div><span class="w"><b>${esc(x.n)}</b><br><span class="small">Demandé le ${day(x.t)}, à retirer à la boutique</span></span><button data-a="cancel" data-i="${x.id}">Annuler et reprendre mes ${x.pr} Smiles</button></div>`).join('')}</div></div>`:''}<div class="gifts">${S.gifts.map(g=>`<div class="gift">${gico(g.ic)}<div><h3 dir="auto">${esc(g.n)}</h3><b>${g.pr} Smiles</b>${g.st<1?'<span>Bientôt de retour</span>':b>=g.pr?(U.ask===g.id?`<button class="go" data-a="order" data-i="${g.id}">Confirmer la demande</button>`:`<button class="go" data-a="ask" data-i="${g.id}">Demander ce cadeau</button>`):`<div class="bar"><i style="width:${Math.max(0,b/g.pr*100)}%"></i></div><span class="small">Encore ${pl(g.pr-b,'Smile')}</span>`}${p.goal===g.id?'<span class="small"><b>C’est ton objectif</b></span>':`<button data-a="goal" data-i="${g.id}">Choisir comme objectif</button>`}</div></div>`).join('')}</div><button class="line" data-a="map" style="justify-self:start">Retour à la carte</button>`},
+login:()=>!S.pin?`<form class="card slim" data-f="setpin" style="max-width:460px"><h1>Espace enseignant</h1><p>Première ouverture sur cet appareil : choisissez un code de 4 à 8 chiffres. Il vous sera demandé à chaque fois.</p><label>Nouveau code<input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" required></label><label>Le même code, une seconde fois<input id="pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="8" required></label><p role="alert">${esc(U.err)}</p><div class="row"><button class="go">Enregistrer le code</button><button type="button" data-a="home">Retour</button></div></form>`:`<form class="card slim" data-f="login" style="max-width:460px"><h1>Espace enseignant</h1><label>Code<input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="8" required></label><p role="alert">${esc(U.err)}</p><div class="row"><button class="go">Entrer</button><button type="button" data-a="home">Retour</button></div></form>`,
+adm:()=>`<div class="row top"><h1>Espace enseignant</h1><button class="line" data-a="home">Quitter</button></div><div class="tabs" role="navigation" aria-label="Rubriques">${Object.entries({prog:'Progression',cls:'Ma classe',give:'Donner des Smiles',gft:'Boutique'+(S.orders.some(o=>o.s==='attente')?` (${S.orders.filter(o=>o.s==='attente').length})`:''),rul:'Règles du jeu',qst:'Questions'}).map(([k,t])=>`<button data-a="tab" data-i="${k}" ${U.tab===k?'aria-current="page"':''}>${t}</button>`).join('')}</div>${TAB[U.tab]()}`};
+const playHTML=()=>{const r=cur(),rv=U.v==='review',p=P(),q=Q[r.queue[r.i]],st=rv||r.kind==='daily'?null:STAGES[r.s],gu=st?st.u:q.u,d=r.done,bs=!rv&&boss(r),gold=!rv&&!bs&&r.i===r.gold,help=r.tries>0||d,J=!rv&&!d?Object.entries(JOK).filter(([k])=>p.jok[k]>0&&(k==='f'?q.t==='c'&&r.no.length<q.a.length-2:k==='s'?r.mode==='eclair'&&r.dl:!r.shield)):[];
+ const tile=!rv&&r.tile&&r.tile.i===r.i&&!r.tile.f?`<button class="tile" data-a="tile" style="left:${r.tile.x}%;top:${r.tile.y}%" aria-label="Un zellige brille : touche-le">${TILEV}</button>`:'';
+ const prog=rv?r.i/r.queue.length:bs?.55+.4*(BOSS-r.hp)/BOSS:r.i/(r.nq||1)*.5;
+ return `<div class="card slim play${gold?' gold':''}"><div class="scene"><svg class="hill" viewBox="0 0 100 40" preserveAspectRatio="none"><path d="M0 18Q25 0 50 16T100 10V40H0z" fill="#ee9a57"/><path d="M0 30Q30 20 60 29T100 26V40H0z" fill="#d9703e"/></svg>${bs?guard(gu,'boss'+(r.hit?' hit':''))+`<div class="lamps" role="img" aria-label="${r.hp} lanternes allumées sur ${BOSS}">${Array.from({length:BOSS},(_,i)=>LAMP(i<r.hp)).join('')}</div>`:mark(gu,'mark')}${camel('cam',`left:${4+48*prog}%`,p.sd)}${tile}</div><div class="body">
+ <div class="row top"><h3>${rv?'Révision':r.kind==='daily'?'Défi du jour':bs?UNITS[gu].g:(st.k==='l'?'Leçon '+st.n+' · ':'')+esc(st.k==='l'?st.t:'Grand défi de '+UNITS[gu].c)}</h3><button data-a="pausego">Pause</button></div>
+ ${rv?'':`<div class="hud">${r.kind==='stage'?`<span class="pill">${bs?'Gardien : '+(BOSS-r.hp)+' / '+BOSS:'Question '+(r.i+1)+' / '+r.nq}</span>`:`<span class="pill">Question ${r.i+1} / ${r.queue.length}</span>`}<span class="pill${r.streak>=3?' hot':''}" aria-label="Série de ${r.streak}">${FLAME}Série ${r.streak}</span>${r.shield?`<span class="pill">${JIC.b}Bouclier actif</span>`:''}${r.mode==='eclair'&&!d?`<span class="pill" id="tsec">${r.tout?'Temps passé':Math.ceil((r.dl?r.dl-Date.now():(r.rem??TIME))/1000)+' s'}</span>`:''}${capLeft(p)?'':'<span class="pill">Bonus du jour au complet</span>'}</div>${r.mode==='eclair'&&!d&&!r.tout?`<div class="timer"><i id="tbar" style="width:${(r.dl?r.dl-Date.now():(r.rem??TIME))/TIME*100}%"></i></div>`:''}`}
+ ${gold&&!d?`<p class="pill au">${COIN}Question en or : le marchand du souk t’offre 3 Smiles bonus si tu trouves !</p>`:''}${r.tout&&!d?'<p class="small">Le sablier est vide : pas de bonus de rapidité, mais tu as tout ton temps pour finir.</p>':''}
+ ${rv||r.kind==='daily'||st.k==='u'?`<p class="small">Leçon ${q.l} · ${esc(LESSONS[q.l-1].t)}</p>`:''}<h2>${fr(q.q)}</h2>${vis(q.v)}
+ ${q.t==='c'?`<div class="opts">${r.order.map(k=>`<button data-a="ans" data-i="${k}" ${d||r.no.includes(k)?'disabled':''} class="${d&&k===0?'y':r.no.includes(k)?'t':''}">${fr(q.a[k])}</button>`).join('')}</div>`
+ :d?'':`<form class="row" data-f="ans">${q.t==='f'?`<div class="fin"><input id="num" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="Nombre du haut" required value="${esc(U.a)}"><hr><input id="den" inputmode="numeric" autocomplete="off" maxlength="4" aria-label="Nombre du bas" required value="${esc(U.b)}"></div>`:`<input class="num" id="num" inputmode="decimal" autocomplete="off" maxlength="12" aria-label="Ta réponse" required value="${esc(U.a)}">${q.u?`<b>${esc(q.u)}</b>`:''}`}<button class="go">Valider</button></form>`}
+ ${J.length?`<div class="jok">${J.map(([k,[n]])=>`<button data-a="joker" data-i="${k}">${n} × ${p.jok[k]}</button>`).join('')}</div>`:''}
+ <div aria-live="polite">${d?`<div class="fb ${d.ok?'':'h'}"><h3>${d.ok?(bs?'Une lanterne s’éteint !':r.tries?'Oui, tu as trouvé !':'Bravo, c’est juste !'):'On regarde ensemble'}</h3><p>${fr(q.e)}</p>${q.w?vis(q.w):''}${d.ok?'':`<p>${rv?'Tu pourras y revenir quand tu veux, ou demander à ton enseignant.':bs?'Le gardien te pose une autre question.':'Cette question ira dans « Revoir » : tu pourras la retenter plus tard.'}</p>`}</div>`:help?`<div class="fb h"><h3>Pas encore. Voici un indice.</h3><p>${fr(q.h)}</p>${q.w?vis(q.w):''}</div>`:''}</div>
+ ${d?`<button class="go" id="next" data-a="next" style="justify-self:end">${!rv&&r.kind==='stage'&&r.i+1===r.nq?'Aller à la porte':'Continuer'}</button>`:help?'':`<button data-a="hint" style="justify-self:start">Voir un indice</button>`}</div></div>`};
+
+/* ---------- écrans enseignant ---------- */
+const TAB={
+prog:()=>`<div class="card"><h2>Progression de la classe</h2><p>Les leçons suivent l’ordre du programme marocain de 6e année primaire : 6 unités, 32 leçons, et un grand défi à la fin de chaque unité, comme la semaine d’évaluation et de soutien. Un élève ouvre la leçon suivante en réussissant la précédente. Vous pouvez aussi garder fermées les leçons que la classe n’a pas encore vues.</p><label>Leçons ouvertes jusqu’à<select id="open">${STAGES.map((s,i)=>`<option value="${i}" ${i===OPEN()?'selected':''}>${UNITS[s.u].c} · ${s.k==='l'?'Leçon '+s.n+' : '+esc(s.t):'Grand défi de l’unité '+(s.u+1)}</option>`).join('')}</select></label><p role="status"><b>${OPEN()===STAGES.length-1?'Toute l’année est ouverte.':'Ouvert jusqu’à '+esc(UNITS[STAGES[OPEN()].u].c)+', '+(STAGES[OPEN()].k==='l'?'leçon '+STAGES[OPEN()].n:'grand défi')+'.'}</b></p></div>
+<div class="card"><h3>Le programme dans le jeu</h3>${UNITS.map((u,ui)=>`<details ${ui?'':'open'}><summary>Unité ${ui+1} · ${u.c} : ${u.t}</summary><div class="list">${STAGES.filter(s=>s.u===ui).map(s=>`<div><span class="w">${s.k==='l'?'<b>Leçon '+s.n+'</b> : '+esc(s.t):'<b>Grand défi</b> : révision de l’unité'}</span><span class="small">${s.k==='l'?pl(s.ids.length,'question'):'questions de toutes les leçons'}</span></div>`).join('')}</div></details>`).join('')}<p class="small">Ordre des leçons repris du sommaire du manuel « Les Juniors, mathématiques 6e année primaire, adapté au programme marocain » (Édition et Diffusion). À comparer avec la répartition annuelle de votre école.</p></div>`,
+give:()=>{const wk=Date.now()-7*DAY,not=names().filter(p=>!S.mov.some(m=>m.p===p.id&&m.k==='classe'&&m.t>wk));return `<form class="card" data-f="give"><h2>Pour quoi ?</h2><div class="pick why">${WHY.map((w,i)=>`<label><input type="radio" name="why" id="w${i}" value="${i}" ${i===(U.w??2)?'checked':''}>${w}</label>`).join('')}</div><h2>Pour qui ?</h2><div class="pick">${names().map(p=>`<label dir="auto"><input type="checkbox" id="c-${p.id}" name="who" value="${p.id}">${esc(p.name)}</label>`).join('')}</div><div class="row"><button type="button" data-a="allp">Toute la classe</button><label style="display:flex;align-items:center;gap:10px">Smiles par élève<select id="amt" style="width:90px"><option>5</option><option selected>10</option><option>15</option></select></label><button class="go">Donner</button></div><div class="row" role="status">${U.msg?`<b>${esc(U.msg)}</b>${U.batch?'<button type="button" data-a="undo">Annuler</button>':''}`:''}</div></form>
+<div class="card"><h3>Pas encore encouragés en classe ces 7 derniers jours</h3><p dir="auto">${not.length?not.map(p=>esc(p.name)).join(', '):'Tous les élèves ont reçu au moins un encouragement.'}</p><p class="small">On ne retire jamais de Smiles pour une erreur ou un comportement. Le bouton Annuler sert seulement à corriger une saisie.</p></div>`},
+cls:()=>`<div class="card"><h2>Avancement par élève</h2><p>Liste alphabétique, sans classement. Les élèves ne la voient pas.</p><p class="small">Les progrès, les Smiles et les commandes sont enregistrés dans ce navigateur, sur cet appareil. Chaque élève doit donc toujours jouer sur le même appareil, et cette page ne montre que les élèves de cet appareil.</p><div class="list">${names().map(p=>{const ln=STAGES.filter((s,i)=>s.k==='l'&&p.stars[i]).length,gd=STAGES.filter((s,i)=>s.k==='u'&&p.stars[i]).length,c=STAGES[at(p)];return `<div><b class="w" dir="auto">${esc(p.name)}<br><span class="small" style="font-weight:400">${all(p)?'Programme terminé':'En cours : '+UNITS[c.u].c+', '+(c.k==='l'?'leçon '+c.n:'grand défi')}</span></b><span>${ln} / ${LESSONS.length} leçons</span><span>${gd} / 6 sceaux</span><span>${p.stars.reduce((a,b)=>a+b,0)} étoiles</span><span>${pl(bal(p),'Smile')}</span>${p.rev.length?`<details style="flex:1 1 100%;border:0;padding:0"><summary>${pl(p.rev.length,'question')} à reprendre ensemble</summary>${p.rev.map(i=>`<p><b>Leçon ${Q[i].l}</b> : ${fr(Q[i].q)}</p>`).join('')}</details>`:''}</div>`}).join('')||'<p>Aucun élève pour le moment.</p>'}</div></div>
+<form class="card" data-f="add"><h3>Ajouter des élèves</h3><label>Prénom et initiale, un par ligne<textarea id="newp" rows="4"></textarea></label><div class="row"><button class="go">Ajouter</button><button type="button" data-a="wipe">${U.sure?'Confirmer : tout effacer':'Vider la classe et repartir de zéro'}</button></div></form>`,
+gft:()=>{const w=S.orders.filter(o=>o.s==='attente');return `<div class="card"><h2>Cadeaux à remettre</h2><div class="list">${w.map(o=>`<div><span class="w"><b dir="auto">${esc(byId(o.p)?.name)}</b> : ${esc(o.n)}<br><span class="small">${o.pr} Smiles, demandé le ${day(o.t)}</span></span><span class="row"><button class="go" data-a="given" data-i="${o.id}">Cadeau remis</button><button data-a="cancel" data-i="${o.id}">Rendre les Smiles</button></span></div>`).join('')||'<p>Aucune demande en attente.</p>'}</div></div>
+<div class="card"><h2>Catalogue</h2><p>Une leçon ou un grand défi rapporte jusqu’à ${MAXST} Smiles la première fois, soit ${STAGES.length*MAXST} sur l’année (environ ${Math.round(STAGES.length*MAXST/34)} par semaine), plus ${CAP} Smiles de bonus par jour au maximum. Ajustez les prix à ce que propose votre boutique.</p>${S.gifts.map((g,i)=>`<div class="two" data-g="${i}"><label>Cadeau<input id="gn${g.id}" data-k="n" dir="auto" maxlength="60" value="${esc(g.n)}"></label><label>Prix en Smiles<input id="gp${g.id}" data-k="pr" type="number" min="1" value="${g.pr}"></label><label>Stock<input id="gs${g.id}" data-k="st" type="number" min="0" value="${g.st}"></label><button data-a="delg" data-i="${g.id}">Retirer</button></div>`).join('')}<button class="go" data-a="addg" style="justify-self:start">Ajouter un cadeau</button></div>`},
+rul:()=>`<div class="card"><h2>Comment le jeu motive sans décourager</h2><div class="list">${[['Programme','6 villes pour les 6 unités, 32 leçons dans l’ordre officiel, et un grand défi par unité qui mélange les questions de toutes ses leçons.'],['Leçon','5 questions tirées au hasard parmi 8, puis le gardien : 3 bonnes réponses pour éteindre ses lanternes. Une erreur au gardien amène une autre question, jamais une défaite.'],['Étoiles','3 étoiles avec au plus une erreur, 2 avec trois erreurs au plus, 1 sinon. Rejouer ne rapporte que les étoiles nouvelles.'],['Erreurs','Un indice et une seconde chance à chaque question. On ne perd jamais de Smiles. Une question manquée part dans « Revoir ».'],['Mode éclair','30 secondes par question, au choix de l’élève. Quand le temps est passé, la question reste ouverte, sans bonus de rapidité.'],['Surprises','Une question en or et un zellige caché par leçon, un coffre à la fin, un défi du jour de 4 questions sur les leçons déjà réussies.'],['Jokers','50/50, Sablier et Bouclier de série, gagnés dans les coffres.'],['Plafond',`Les bonus (séries, coffres, questions en or, zelliges, rapidité) sont plafonnés à ${CAP} Smiles par jour et par élève. Les Smiles des bonnes réponses et des étoiles ne le sont jamais.`],['Classement','Aucun. Chacun voit ses étoiles, ses badges et ses progrès.']].map(([a,b])=>`<div><b style="flex:0 0 130px">${a}</b><span class="w">${b}</span></div>`).join('')}</div></div>`,
+qst:()=>`<div class="card"><h2>Les ${NQUEST} questions</h2><p>Cochez une question une fois relue. Relues : <b id="vc">${Object.keys(Q).filter(k=>S.val[k]).length} sur ${NQUEST}</b>.</p>${LESSONS.map((l,i)=>`<details ${i?'':'open'}><summary>${UNITS[l.u].c} · Leçon ${l.n} : ${esc(l.t)}</summary><div class="list">${l.qs.map(q=>`<div><label style="display:flex;gap:12px;align-items:flex-start;font-weight:400;flex:1 1 100%"><input type="checkbox" id="v${q.id}" data-val="${q.id}" ${S.val[q.id]?'checked':''}><span><b>${fr(q.q)}</b><br>Réponse : ${fr(q.t==='c'?q.a[0]:String(q.a).replace('.',',')+(q.u?' '+q.u:''))}${q.t==='c'?`. Autres choix : ${q.a.slice(1).map(fr).join(' ; ')}`:''}<br><span class="small">Indice : ${fr(q.h)}<br>Explication : ${fr(q.e)}</span></span></label></div>`).join('')}</div></details>`).join('')}</div>`};
+
+/* ---------- actions ---------- */
+const render=f=>{app.innerHTML=V[U.v]();const r=cur();if(r)r.hit=0;if(f){scrollTo(0,0);const h=app.querySelector('h2,h1');if(h){h.tabIndex=-1;h.style.outline='none';h.focus({preventScroll:true})}}};
+const go=(v,x)=>{U={v,p:U.p,...x};render(1)};
+const leave=()=>{const p=P();if(p&&p.run)pause(p.run);save()};
+const cancel=i=>{const o=S.orders.find(o=>o.id===i);if(!o||o.s!=='attente')return;o.s='rendu';const p=byId(o.p),g=S.gifts.find(g=>g.id===o.g);if(p)pay(p,o.pr,o.n+' (demande annulée)','boutique');if(g)g.st++;save();render()};
+const A={
+home:()=>{leave();go('home',{p:null})},map:()=>go('map'),wallet:()=>go('wallet'),shop:()=>go('shop'),collec:()=>go('collec'),pick:i=>go('map',{p:i}),login:()=>go('login',{p:null}),tab:i=>go('adm',{tab:i}),
+sound:()=>{S.sound=S.sound?0:1;save();render();sfx('coin')},
+city:i=>{i=+i;const p=P();if(!p||!ucan(p,i))return;go('city',{u:i})},
+pausego:()=>{leave();go('map')},
+mode:i=>{i=+i;const p=P();if(!p||!can(p,i))return;if(p.run&&p.run.kind==='stage'&&p.run.s===i)return A.resume();go('mode',{s:i})},
+begin:m=>{const p=P();startStage(p,U.s,m);save();sfx('tap');arm(p.run);go('play')},
+resume:()=>{const r=P().run;if(!r)return go('map');arm(r);go(r.kind==='stage'&&r.i===r.nq&&!r.done&&r.hp===BOSS&&r.tries===0?'bossin':'play')},
+daily:()=>{const p=P();if(p.run||p.daily===today()||!LESSONS.some(l=>p.stars[LST[l.n]]))return;startDaily(p);save();go('play')},
+fight:()=>{arm(P().run);go('play')},
+review:()=>{const p=P();if(!p.rev.length)return go('map');const rv={queue:shuf(p.rev),i:0,g:0};deal(rv);go('review',{rv})},
+hint:()=>{cur().tries=cur().tries||.5;render()},
+ans:k=>judge(+k===0,+k),
+tile:()=>{const r=cur(),p=P();if(!r.tile||r.tile.f)return;r.tile.f=1;p.st.tiles++;sfx('coin');bonus(p,2,'zellige caché')||toast('Zellige trouvé !');if(p.st.tiles>=3)award(p,'explo');save();render()},
+joker:k=>{const r=cur(),p=P(),q=Q[r.queue[r.i]];if(!p.jok[k]||r.done)return;
+ if(k==='f'){const w=shuf(q.a.map((_,i)=>i).filter(i=>i&&!r.no.includes(i)));if(w.length<2)return;r.no.push(w[0])}
+ else if(k==='s'){if(!r.dl)return;r.dl+=15000}else r.shield=1;
+ p.jok[k]--;sfx('tap');save();render()},
+next:()=>{const p=P(),r=cur();if(!r||!r.done)return;
+ if(U.v==='review'){if(r.i+1<r.queue.length){r.i++;deal(r);return go('review',{rv:r})}return go('revend',{g:r.g})}
+ if(r.kind==='stage'&&r.i>=r.nq&&r.hp<=0)return finish();
+ if(r.i+1<r.queue.length){r.i++;deal(r);save();if(r.kind==='stage'&&r.i===r.nq)return go('bossin');arm(r);return go('play')}
+ finish()},
+tap:()=>{const c=U.res.chest;if(c.open)return;c.taps++;sfx('tap');if(c.taps>=3){c.open=1;c.items=roll(P(),c.t);save();sfx('win');confetti()}render();if(!c.open)$('chestb')?.focus()},
+sd:i=>{P().sd=i;save();render()},
+goal:i=>{P().goal=i;save();render()},ask:i=>{U.ask=i;render()},
+order:i=>{const p=P(),g=S.gifts.find(g=>g.id===i);if(!g||g.st<1||bal(p)<g.pr)return;g.st--;pay(p,-g.pr,g.n,'boutique');S.orders.push({id:uid(),p:p.id,g:g.id,n:g.n,pr:g.pr,s:'attente',t:Date.now()});if(p.goal===i)p.goal=null;save();sfx('coin');go('shop')},
+cancel,given:i=>{S.orders.find(o=>o.id===i).s='remis';save();render()},
+allp:()=>{const c=[...app.querySelectorAll('[name=who]')],on=c.some(x=>!x.checked);c.forEach(x=>x.checked=on)},
+undo:()=>{S.mov=S.mov.filter(m=>m.b!==U.batch);U.batch=null;U.msg='Attribution annulée.';save();render()},
+wipe:()=>{if(!U.sure){U.sure=1;return render()}S={...S,pupils:[],mov:[],orders:[],demo:0};U.sure=0;save();render()},
+addg:()=>{S.gifts.push({id:'g'+uid(),n:'Nouveau cadeau',pr:100,st:1,ic:'box'});save();render()},
+delg:i=>{S.gifts=S.gifts.filter(g=>g.id!==i);S.pupils.forEach(p=>{if(p.goal===i)p.goal=null});save();render()}};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b&&!b.disabled)A[b.dataset.a](b.dataset.i)});
+app.addEventListener('submit',e=>{e.preventDefault();const f=e.target.dataset.f;
+ if(f==='login'){if(S.pin&&$('pin').value.trim()===S.pin)go('adm',{tab:'prog'});else{U.err='Ce code ne correspond pas.';render()}}
+ if(f==='setpin'){const a=$('pin').value.trim(),b=$('pin2').value.trim();if(!/^\d{4,8}$/.test(a)){U.err='Le code doit avoir de 4 à 8 chiffres.';return render()}if(a!==b){U.err='Les deux codes ne sont pas identiques.';return render()}S.pin=a;save();go('adm',{tab:'cls'})}
+ if(f==='ans'){const q=Q[cur().queue[cur().i]],a=num($('num').value),b=q.t==='f'?num($('den').value):1;if(isNaN(a)||isNaN(b)||!b){const x=isNaN(a)?$('num'):$('den');x.value='';x.placeholder='?';return x.focus()}const[n,k]=q.t==='f'?q.a.split('/').map(Number):[q.a,1];judge(Math.abs(a*k-n*b)<1e-9)}
+ if(f==='give'){const who=[...app.querySelectorAll('[name=who]:checked')].map(x=>byId(x.value)),w=+app.querySelector('[name=why]:checked').value,n=+$('amt').value,b=uid();if(!who.length){U.msg='Cochez au moins un élève.';U.batch=null;U.w=w;return render()}who.forEach(p=>pay(p,n,WHY[w],'classe',b));U.w=w;U.batch=b;U.msg=`${n} Smiles donnés à ${who.length>3?who.length+' élèves':who.map(p=>p.name).join(', ')} : ${WHY[w].toLowerCase()}.`;save();render()}
+ if(f==='add'){$('newp').value.split('\n').map(x=>x.trim().slice(0,30)).filter(Boolean).forEach(name=>{if(!S.pupils.some(p=>p.name.toLowerCase()===name.toLowerCase()))S.pupils.push(newP(name))});save();render()}});
+const onField=e=>{const t=e.target,k=t.dataset.k;if(t.id==='num')U.a=t.value;if(t.id==='den')U.b=t.value;if(t.id==='open'){S.open=+t.value;S.pupils.forEach(p=>{if(p.run&&p.run.kind==='stage'&&p.run.s>OPEN())p.run=null});save();return render()}
+ if(t.dataset.val){S.val[t.dataset.val]=t.checked;save();$('vc').textContent=Object.keys(Q).filter(k=>S.val[k]).length+' sur '+NQUEST}
+ if(k){const g=S.gifts[+t.closest('[data-g]').dataset.g];if(k==='n'){if(t.value.trim())g.n=t.value.trim()}else{const n=Math.floor(+t.value);if(t.value!==''&&n>=(k==='pr'?1:0))g[k]=n}save()}};
+app.addEventListener('input',onField);app.addEventListener('change',e=>{if(e.target.id==='open'&&+e.target.value!==OPEN())onField(e)});
+const tick=setInterval(()=>{if(U.v!=='play')return;const r=cur();if(!r||r.mode!=='eclair'||r.done||r.tout||!r.dl)return;const left=r.dl-Date.now();if(left<=0){r.tout=1;r.dl=0;save();sfx('no');return render()}const b=$('tbar'),t=$('tsec');if(b)b.style.width=left/TIME*100+'%';if(t)t.textContent=Math.ceil(left/1000)+' s'},250);
+let lw=innerWidth;const onResize=()=>{if(innerWidth!==lw){lw=innerWidth;const m=$('map');if(m)m.outerHTML=mapHTML(U.v==='map'?P():null)}};addEventListener('resize',onResize);
+const boot=d=>{try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.pupils)&&Array.isArray(x.mov))S=x}catch{}if(d&&d.U){if(d.S)S=d.S;U=d.U}
+ S.pupils.forEach(p=>{const n=newP(p.name,p.id);for(const k in n)if(p[k]==null)p[k]=n[k];while(p.stars.length<STAGES.length)p.stars.push(0)});
+ if(!V[U.v]||(!['home','login','adm'].includes(U.v)&&!P())||(['play','bossin'].includes(U.v)&&!P().run)||(U.v==='end'&&!U.res)||(U.v==='review'&&!U.rv)||(U.v==='city'&&U.u==null)||(U.v==='mode'&&U.s==null))U={v:U.p&&P()?'map':'home',p:U.p};
+ if(U.v==='play'&&P().run){const r=P().run;if(r.dl){r.rem=Math.max(3000,r.dl-Date.now());r.dl=0}arm(r)}render()};
+window.claude?.hot?.snapshot(()=>({S,U}));
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+}
+</script></body></html>
